@@ -1,0 +1,36 @@
+{
+    "TARIFA_BASE": 5,
+    "IVA": 21,
+    "SUPLEMENTO_FINDE": 5,
+
+    "descuentos": {
+        "duracion": {
+            "cincoDiezDias": 0.1,
+            "menosVeinteDias": 0.2,
+            "masVeinteDias": 0.3
+        },
+        "socio": 0.1,
+        "temporada": {
+            "media": 0.15,
+            "baja": 0.25
+        }
+    },
+    "precios": {
+        "tipoBici": {
+            "urbana": 7,
+            "plegable": 10,
+            "montaña": 13,
+            "electrica": 20
+        },
+        "extras": {
+            "casco": 3,
+            "agua": 1.5,
+            "candado": 2,
+            "soporteMovil": 2.5,
+            "cesta": 3,
+            "sillaBebe": 6,
+            "seguroRobo": 5,
+            "kitReparacion": 3.5
+        }
+    }
+}
