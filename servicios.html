@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Servicios · Rueda Libre</title>
+  </head>
+  <body id="servicios" class="page">
+    <header id="cabecera" class="header">
+      <figure class="header__marca">
+        <a
+          href="index.html"
+          class="header__logo-link"
+          aria-label="Ir a la página de inicio de Rueda Libre"
+        >
+          <img
+            src="./assets/svg/logo.svg"
+            alt="Logo de Rueda Libre"
+            class="header__logo"
+            width="200"
+          />
+        </a>
+      </figure>
+
+      <nav class="nav" aria-label="Navegación Principal">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="servicios.html" aria-current="page"
+              >Servicios</a
+            >
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="tarifas.html">Tarifas</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reserva</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="contacto.html">Contacto</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="faq.html">FAQ</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido-principal" class="main">
+      <section
+        id="catalogo-servicios"
+        class="servicios"
+        aria-labelledby="titulo-servicios"
+      >
+        <h1 id="titulo-servicios" class="servicios__titulo">
+          Todo lo que necesitas para moverte en bici, en un solo sitio.
+        </h1>
+
+        <ul class="servicios__list">
+          <li class="servicios__item">
+            <article
+              id="alquiler"
+              class="servicio"
+              aria-labelledby="titulo-alquiler"
+            >
+              <h2 id="titulo-alquiler" class="servicio__titulo">
+                Alquiler de bicicletas eléctricas
+              </h2>
+              <p class="servicio__texto">
+                Elige entre tres modelos y alquílala por horas, por días o por
+                fin de semana. Incluye casco, candado y cargador de viaje.
+              </p>
+
+              <ul class="servicio__list servicio__list--modelos">
+                <li class="servicio__item">
+                  <figure id="imagen-urbana" class="servicio__figure">
+                    <picture id="picture-urbana" class="servicio__picture">
+                      <source
+                        type="image/avif"
+                        srcset="assets/multimedia/bici-urbana-800.avif"
+                      />
+                      <source
+                        type="image/webp"
+                        srcset="
+                          assets/multimedia/bici-urbana-400.webp 400w,
+                          assets/multimedia/bici-urbana-800.webp 800w
+                        "
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                      <img
+                        id="img-urbana"
+                        class="servicio__imagen"
+                        src="assets/multimedia/bici-urbana-800.jpg"
+                        srcset="
+                          assets/multimedia/bici-urbana-400.jpg 400w,
+                          assets/multimedia/bici-urbana-800.jpg 800w
+                        "
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        alt="Bicicleta eléctrica urbana disponible para alquiler"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <figcaption id="caption-urbana" class="servicio__caption">
+                      Modelo urbano
+                    </figcaption>
+                  </figure>
+                  <h3 id="titulo-urbana" class="servicio__subtitulo">Urbana</h3>
+                  <p class="servicio__texto">
+                    Cómoda y con cesta, ideal para la ciudad. Autonomía
+                    aproximada: 70 km.
+                  </p>
+                </li>
+
+                <li class="servicio__item">
+                  <figure id="imagen-montana" class="servicio__figure">
+                    <picture id="picture-montana" class="servicio__picture">
+                      <source
+                        type="image/avif"
+                        srcset="assets/multimedia/bici-montana-800.avif"
+                      />
+                      <source
+                        type="image/webp"
+                        srcset="
+                          assets/multimedia/bici-montana-400.webp 400w,
+                          assets/multimedia/bici-montana-800.webp 800w
+                        "
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                      <img
+                        id="img-montana"
+                        class="servicio__imagen"
+                        src="assets/multimedia/bici-montana-800.jpg"
+                        srcset="
+                          assets/multimedia/bici-montana-400.jpg 400w,
+                          assets/multimedia/bici-montana-800.jpg 800w
+                        "
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        alt="Bicicleta eléctrica de montaña disponible para alquiler"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <figcaption id="caption-montana" class="servicio__caption">
+                      Modelo de montaña
+                    </figcaption>
+                  </figure>
+                  <h3 id="titulo-montana" class="servicio__subtitulo">
+                    Montaña
+                  </h3>
+                  <p class="servicio__texto">
+                    Ruedas anchas y suspensión, para caminos de tierra.
+                    Autonomía aproximada: 60 km.
+                  </p>
+                </li>
+
+                <li class="servicio__item">
+                  <figure id="imagen-plegable" class="servicio__figure">
+                    <picture id="picture-plegable" class="servicio__picture">
+                      <source
+                        type="image/avif"
+                        srcset="assets/multimedia/bici-plegable-800.avif"
+                      />
+                      <source
+                        type="image/webp"
+                        srcset="
+                          assets/multimedia/bici-plegable-400.webp 400w,
+                          assets/multimedia/bici-plegable-800.webp 800w
+                        "
+                        sizes="(max-width: 768px) 100vw, 400px"
+                      />
+                      <img
+                        id="img-plegable"
+                        class="servicio__imagen"
+                        src="assets/multimedia/bici-plegable-800.jpg"
+                        srcset="
+                          assets/multimedia/bici-plegable-400.jpg 400w,
+                          assets/multimedia/bici-plegable-800.jpg 800w
+                        "
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        alt="Bicicleta eléctrica plegable disponible para alquiler"
+                        width="800"
+                        height="500"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                    <figcaption id="caption-plegable" class="servicio__caption">
+                      Modelo plegable
+                    </figcaption>
+                  </figure>
+                  <h3 id="titulo-plegable" class="servicio__subtitulo">
+                    Plegable
+                  </h3>
+                  <p class="servicio__texto">
+                    Ligera y fácil de guardar, para combinar con el tren.
+                    Autonomía aproximada: 45 km.
+                  </p>
+                </li>
+              </ul>
+            </article>
+          </li>
+
+          <li class="servicios__item">
+            <article
+              id="taller"
+              class="servicio"
+              aria-labelledby="titulo-taller"
+            >
+              <figure id="imagen-taller" class="servicio__figure">
+                <picture id="picture-taller" class="servicio__picture">
+                  <source
+                    type="image/avif"
+                    srcset="assets/multimedia/taller-800.avif"
+                  />
+                  <source
+                    type="image/webp"
+                    srcset="
+                      assets/multimedia/taller-400.webp 400w,
+                      assets/multimedia/taller-800.webp 800w
+                    "
+                    sizes="(max-width: 768px) 100vw, 400px"
+                  />
+                  <img
+                    id="img-taller"
+                    class="servicio__imagen"
+                    src="assets/multimedia/taller-800.jpg"
+                    srcset="
+                      assets/multimedia/taller-400.jpg 400w,
+                      assets/multimedia/taller-800.jpg 800w
+                    "
+                    sizes="(max-width: 768px) 100vw, 400px"
+                    alt="Mecánico reparando una bicicleta en el taller Rueda Libre"
+                    width="800"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+                <figcaption id="caption-taller" class="servicio__caption">
+                  Taller mecánico Rueda Libre
+                </figcaption>
+              </figure>
+              <h2 id="titulo-taller" class="servicio__titulo">
+                Taller y reparaciones
+              </h2>
+              <p class="servicio__texto">
+                Reparamos cualquier bicicleta, sea eléctrica o no.
+              </p>
+              <ul class="servicio__list">
+                <li class="servicio__item">Cambio de cámara y cubierta.</li>
+                <li class="servicio__item">Ajuste de frenos y cambios.</li>
+                <li class="servicio__item">Centrado de ruedas.</li>
+                <li class="servicio__item">
+                  Engrase y limpieza de la transmisión.
+                </li>
+              </ul>
+              <a href="tarifas.html" class="servicio__link"
+                >Ver tarifas de taller</a
+              >
+            </article>
+          </li>
+
+          <li class="servicios__item">
+            <article
+              id="revision"
+              class="servicio"
+              aria-labelledby="titulo-revision"
+            >
+              <h2 id="titulo-revision" class="servicio__titulo">
+                Revisión de batería y motor
+              </h2>
+              <p class="servicio__texto">
+                Comprobamos el estado de la batería, el motor y la electrónica
+                de tu bici eléctrica y te entregamos un informe.
+              </p>
+              <ul class="servicio__list">
+                <li class="servicio__item">
+                  Comprobación visual y de conexiones.
+                </li>
+                <li class="servicio__item">
+                  Medición de la capacidad de la batería.
+                </li>
+                <li class="servicio__item">Prueba del motor con carga.</li>
+                <li class="servicio__item">
+                  Entrega del informe y recomendaciones.
+                </li>
+              </ul>
+              <a href="reserva.html" class="servicio__link"
+                >Pedir cita de revisión</a
+              >
+            </article>
+          </li>
+
+          <li class="servicios__item">
+            <article id="rutas" class="servicio" aria-labelledby="titulo-rutas">
+              <h2 id="titulo-rutas" class="servicio__titulo">
+                Rutas guiadas (fines de semana)
+              </h2>
+              <p class="servicio__texto">
+                Salimos en grupo por caminos tranquilos de los alrededores de
+                Getafe. Los grupos son de hasta 8 personas.
+              </p>
+              <footer class="servicio__acciones">
+                <a class="servicio__link" href="tarifas.html"
+                  >Consultar horarios</a
+                >
+                <a class="servicio__link" href="contacto.html"
+                  >Contactar con la tienda</a
+                >
+              </footer>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section id="glosario" class="glosario" aria-labelledby="titulo-glosario">
+        <h2 id="titulo-glosario" class="glosario__titulo">
+          Glosario del cliente
+        </h2>
+        <dl class="glosario__list">
+          <dt class="glosario__termino"><dfn>Autonomía</dfn></dt>
+          <dd class="glosario__definicion">
+            Kilómetros que recorre la bici con la batería completa.
+          </dd>
+          <dt class="glosario__termino"><dfn>Pedaleo asistido</dfn></dt>
+          <dd class="glosario__definicion">
+            El motor ayuda mientras pedaleas y se desconecta al dejar de
+            pedalear.
+          </dd>
+          <dt class="glosario__termino"><dfn>Batería</dfn></dt>
+          <dd class="glosario__definicion">
+            Depósito de energía de la bici eléctrica; se recarga en un enchufe
+            normal.
+          </dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer id="pie-pagina" class="footer">
+      <p class="footer__marca">Rueda Libre</p>
+
+      <address class="footer__contacto">
+        <p class="footer__info">Calle de la Rueda, 12, 28901 Getafe (Madrid)</p>
+        <p class="footer__info">
+          <a class="footer__link" href="tel:+34910000000">Tel. 910 000 000</a>
+        </p>
+        <p class="footer__info">
+          <a class="footer__link" href="mailto:info@ruedalibre.es"
+            >info@ruedalibre.es</a
+          >
+        </p>
+      </address>
+
+      <p class="footer__copyright">
+        &copy; 2009–2026 Rueda Libre. Todos los derechos reservados.
+      </p>
+    </footer>
+  </body>
+</html>

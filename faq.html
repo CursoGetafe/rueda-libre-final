@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Preguntas Frecuentes · Rueda Libre</title>
+  </head>
+  <body id="faq" class="page">
+    <header id="cabecera" class="header">
+      <figure class="header__marca">
+        <a
+          href="index.html"
+          class="header__logo-link"
+          aria-label="Ir a la página de inicio de Rueda Libre"
+        >
+          <img
+            src="./assets/svg/logo.svg"
+            alt="Logo de Rueda Libre"
+            class="header__logo"
+            width="200"
+          />
+        </a>
+      </figure>
+
+      <nav class="nav" aria-label="Navegación Principal">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="servicios.html">Servicios</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="tarifas.html">Tarifas</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reserva</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="contacto.html">Contacto</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="faq.html" aria-current="page">FAQ</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenido-principal" class="main">
+      <section
+        id="preguntas-frecuentes"
+        class="faq"
+        aria-labelledby="titulo-faq"
+      >
+        <h1 id="titulo-faq" class="faq__titulo">Preguntas frecuentes</h1>
+        <figure class="video">
+          <video
+            class="video__reproductor"
+            controls
+            preload="metadata"
+            poster="../plantilla-repositorio/assets/video/poster.jpg"
+          >
+            <source
+              src="..//plantilla-repositorio/assets/video/presentacion-rueda-libre.webm"
+              type="video/webm"
+            />
+            <source
+              src="..//plantilla-repositorio/assets/video/presentacion-rueda-libre.mp4"
+              type="video/mp4"
+            />
+
+            />
+            <track
+              kind="subtitles"
+              src="video/subtitulos-es.vtt"
+              srclang="es"
+              label="Español"
+              default
+            />
+            <p>
+              Tu navegador no admite vídeo HTML5. Puedes descargar el
+              <a href="video/presentacion-rueda-libre.mp4"
+                >vídeo de presentación</a
+              >.
+            </p>
+          </video>
+          <figcaption class="video__caption">
+            Vídeo de presentación de Rueda Libre
+          </figcaption>
+        </figure>
+        <figure class="audio">
+          <audio class="audio__reproductor" controls preload="metadata">
+            <source
+              src="../plantilla-repositorio/assets/audio/campanilla.ogg"
+              type="audio/ogg"
+            />
+            <source
+              src="..//plantilla-repositorio/assets/audio/campanilla.mp3"
+              type="audio/mpeg"
+            />
+            <p>
+              Tu navegador no admite audio HTML5. Puedes descargar el
+              <a class="faq__link" href="audio/presentacion-rueda-libre.mp3"
+                >audio de presentación</a
+              >.
+            </p>
+          </audio>
+          <figcaption class="audio__caption">
+            Resumen en audio sobre cómo funciona Rueda Libre
+          </figcaption>
+        </figure>
+        <ul class="faq__list">
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Necesito carné para alquilar una bici eléctrica?
+              </summary>
+              <p class="faq__respuesta">
+                No. Las bicis eléctricas que alquilamos tienen asistencia hasta
+                25 km/h y no necesitan carné. Hay que ser mayor de 16 años.
+              </p>
+            </details>
+          </li>
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">¿Qué incluye el alquiler?</summary>
+              <p class="faq__respuesta">Casco, candado y cargador de viaje.</p>
+            </details>
+          </li>
+
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Qué pasa si se descarga la batería?
+              </summary>
+              <p class="faq__respuesta">
+                Te explicamos cómo ahorrarla y, si hace falta, te llevamos una
+                de recambio.
+              </p>
+            </details>
+          </li>
+
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Puedo cancelar una reserva?
+              </summary>
+              <p class="faq__respuesta">
+                Sí, sin coste hasta 24 horas antes escribiendo a
+                <a href="mailto:info@ruedalibre.es" class="faq__link"
+                  >info@ruedalibre.es</a
+                >.
+              </p>
+            </details>
+          </li>
+
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Hace falta dejar una fianza?
+              </summary>
+              <p class="faq__respuesta">
+                Sí, 50 € por bici, que se devuelven al entregarla.
+              </p>
+            </details>
+          </li>
+
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Cuánto tarda una revisión de batería y motor?
+              </summary>
+              <p class="faq__respuesta">Entre 1 y 2 días laborables.</p>
+            </details>
+          </li>
+
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Reparáis bicis que no sean eléctricas?
+              </summary>
+              <p class="faq__respuesta">Sí, reparamos cualquier bicicleta.</p>
+            </details>
+          </li>
+
+          <li class="faq__item">
+            <details class="faq__acordeon">
+              <summary class="faq__pregunta">
+                ¿Se puede pagar con tarjeta?
+              </summary>
+              <p class="faq__respuesta">
+                Sí, en la tienda. Aceptamos tarjeta y efectivo.
+              </p>
+            </details>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer id="pie-pagina" class="footer">
+      <p class="footer__marca">Rueda Libre</p>
+
+      <address class="footer__contacto">
+        <p class="footer__info">Calle de la Rueda, 12, 28901 Getafe (Madrid)</p>
+        <p class="footer__info">
+          <a class="footer__link" href="tel:+34910000000">Tel. 910 000 000</a>
+        </p>
+        <p class="footer__info">
+          <a class="footer__link" href="mailto:info@ruedalibre.es"
+            >info@ruedalibre.es</a
+          >
+        </p>
+      </address>
+
+      <p class="footer__copyright">
+        &copy; 2009–2026 Rueda Libre. Todos los derechos reservados.
+      </p>
+    </footer>
+  </body>
+</html>

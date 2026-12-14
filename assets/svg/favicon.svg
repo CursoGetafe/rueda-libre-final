@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Rueda Libre">
+  <circle cx="70" cy="70" r="52" fill="none" stroke="#1a7f5a" stroke-width="14"/>
+  <circle cx="70" cy="70" r="9" fill="#1a7f5a"/>
+  <path d="M70 70 L70 28 M70 70 L106 91 M70 70 L34 91" stroke="#1a7f5a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M92 24 q22 -8 34 6 q-18 10 -34 -6z" fill="#f59e0b"/>
+</svg>

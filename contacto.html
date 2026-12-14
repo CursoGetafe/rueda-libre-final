@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
+
+    <title>Sede y Contacto · Rueda Libre</title>
+  </head>
+
+  <body id="contacto" class="page">
+    <header id="cabecera" class="header">
+      <figure class="header__marca">
+        <a
+          href="index.html"
+          class="header__logo-link"
+          aria-label="Ir a la página de inicio de Rueda Libre"
+        >
+          <img
+            src="./assets/svg/logo.svg"
+            alt="Logo de Rueda Libre"
+            class="header__logo"
+            width="200"
+          />
+        </a>
+      </figure>
+
+      <nav class="nav" aria-label="Navegación Principal">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a class="nav__link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="servicios.html">Servicios</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="tarifas.html">Tarifas</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reserva</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="contacto.html" aria-current="page"
+              >Contacto</a
+            >
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="faq.html">FAQ</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido-principal" class="main">
+      <section
+        id="sede-contacto"
+        class="contacto"
+        aria-labelledby="titulo-contacto"
+      >
+        <h1 id="titulo-contacto" class="contacto__titulo">Sede y contacto</h1>
+
+        <address class="contacto__datos">
+          <p class="contacto__info">
+            Dirección: Calle de la Rueda, 12<br />
+            28901 Getafe (Madrid)
+          </p>
+          <p class="contacto__info">
+            Teléfono:
+            <a href="tel:+34910000000" class="contacto__link">910 000 000</a>
+          </p>
+          <p class="contacto__info">
+            Correo:
+            <a href="mailto:info@ruedalibre.es" class="contacto__link"
+              >info@ruedalibre.es</a
+            >
+          </p>
+        </address>
+      </section>
+
+      <section
+        id="como-llegar"
+        class="como-llegar"
+        aria-labelledby="titulo-como-llegar"
+      >
+        <h2 id="titulo-como-llegar" class="como-llegar__titulo">Cómo llegar</h2>
+        <ul class="como-llegar__list">
+          <li class="como-llegar__item">
+            En tren: línea de Cercanías, estación de Getafe Centro, a 10 minutos
+            andando.
+          </li>
+          <li class="como-llegar__item">
+            En autobús: varias líneas urbanas paran a menos de 200 m.
+          </li>
+          <li class="como-llegar__item">
+            En bici: por el carril bici del barrio, hasta la puerta.
+          </li>
+        </ul>
+        <p class="como-llegar__texto">
+          Aparcamiento de bicis: gratuito, a la puerta del local.
+        </p>
+        <p class="como-llegar__texto">
+          Accesibilidad del local: acceso a nivel de calle, sin escalones.
+        </p>
+
+        <figure class="mapa">
+          <iframe
+            title="Mapa de Rueda Libre en Getafe"
+            src="https://www.openstreetmap.org/export/embed?bbox=-3.747547566890717%2C40.293602442035734%2C-3.744028508663178%2C40.295429343141166&amp;layer=mapnik&amp;marker=40.29451589876237%2C-3.745788037776947"
+            width="425"
+            height="350"
+            loading="lazy"
+            class="mapa__iframe"
+          ></iframe>
+          <figcaption class="mapa__caption">
+            <a
+              href="https://www.openstreetmap.org/?mlat=40.294516&amp;mlon=-3.745788#map=19/40.294516/-3.745788"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mapa__link"
+            >
+              Ver el mapa más grande
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer id="pie-pagina" class="footer">
+      <p class="footer__marca">Rueda Libre</p>
+
+      <address class="footer__contacto">
+        <p class="footer__info">Calle de la Rueda, 12, 28901 Getafe (Madrid)</p>
+        <p class="footer__info">
+          <a class="footer__link" href="tel:+34910000000">Tel. 910 000 000</a>
+        </p>
+        <p class="footer__info">
+          <a class="footer__link" href="mailto:info@ruedalibre.es"
+            >info@ruedalibre.es</a
+          >
+        </p>
+      </address>
+
+      <p class="footer__copyright">
+        &copy; 2009–2026 Rueda Libre. Todos los derechos reservados.
+      </p>
+    </footer>
+  </body>
+</html>
