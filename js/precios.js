@@ -1,8 +1,9 @@
 import { calcularDescuentoTotal } from "./descuentos.js";
+import { configuracionPrecios } from "./config.js";
 
-export const TARIFA_BASE = 15;
-export const IVA = 21;
-export const SUPLEMENTO_FINDE = 10;
+export const TARIFA_BASE = configuracionPrecios.TARIFA_BASE;
+export const IVA = configuracionPrecios.IVA;
+export const SUPLEMENTO_FINDE = configuracionPrecios.SUPLEMENTO_FINDE;
 
 export function redondear(numero, decimales = 2) {
     // numero = 1.005
@@ -20,7 +21,7 @@ export function formatoEuro(precio) {
 export function calcularPresupuesto({dias, tipo, extras = [], esSocio = false, temporada = "alta"}) {
     let precioFinal = calcularPrecioFinal(dias, tipo, extras);
     let descuentoSobreFinal = calcularDescuentoTotal(precioFinal, dias, esSocio, temporada);
-    return descuentoSobreFinal;
+    return redondear(descuentoSobreFinal);
 }
 
 
@@ -45,25 +46,15 @@ function calcularPrecioFinal(dias, tipo, extras = []) {
 function calcularExtras(extras) {
     let total = 0;
     extras.forEach(elementoExtra => {
-        if (elementoExtra == "casco") total += 5;
-        if (elementoExtra == "agua") total += 3;
+        const precioExtra = configuracionPrecios.precios.extras[elementoExtra];
+        if (typeof precioExtra === "number") total += precioExtra;
     });
     return total;
 }
 
 function obtenerPrecioTipo(tipo) {
-    switch (tipo) {
-        case "montaña":
-            return 15;
-        case "electrica":
-            return 10;
-        case "urbana":
-            return 5;
-        case "plegable":
-            return 20;
-        default:
-            return 0;
-    }
+    const precioTipo = configuracionPrecios.precios.tipoBici[tipo];
+    return typeof precioTipo === "number" ? precioTipo : 0;
 }
 
 function calcularSuplemento(precioBici, suplemento) {
@@ -79,16 +70,17 @@ function calcularIva(precioBici) {
     return calcularSuplemento(precioBici, IVA);
 }
 
-let precioBici = 10;
-//let precioConIva = calcularIva(precioBici)
-let alquiler = {
-    dias: 3,
-    tipo: "montaña",
-    extras: ["casco", "agua"]
+const elementoPrecio = typeof document !== "undefined"
+    ? document.getElementById("precio-muestra")
+    : null;
+
+if (elementoPrecio) {
+    elementoPrecio.textContent = formatoEuro(calcularPresupuesto({
+        dias: 3,
+        tipo: "montaña",
+        extras: ["casco", "agua"]
+    }));
 }
-let precioAbsoluto = calcularPresupuesto(alquiler);
-console.log(precioAbsoluto);
-document.getElementById("precio-muestra").textContent = precioAbsoluto;
 
 
 

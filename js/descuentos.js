@@ -1,31 +1,24 @@
+import { configuracionPrecios } from "./config.js";
+
 export function calcularDescuentoTotal(precio, dias, esSocio, temporada) {
-    return precio * (descontarDuracion(dias) * descontarSocio(esSocio) * descontarTemporada(temporada));
+    return precio *
+        (1 - descontarDuracion(dias)) *
+        (1 - descontarSocio(esSocio)) *
+        (1 - descontarTemporada(temporada));
 }
 
 
 function descontarDuracion (dias) {
-    let descuentoPorDuracion = 1;
-    if (dias == 10) descuentoPorDuracion = 0.1
-    else if (dias == 20) descuentoPorDuracion = 0.2
-    else if (dias > 20) descuentoPorDuracion = 0.3
-    return descuentoPorDuracion;
+    const descuentos = configuracionPrecios.descuentos.duracion;
+    if (dias >= 5 && dias <= 10) return descuentos.cincoDiezDias;
+    if (dias <= 20) return descuentos.menosVeinteDias;
+    return descuentos.masVeinteDias;
 }
 
 function descontarSocio (esSocio) {
-    let descuentoSocio = 1;
-    if (esSocio) descuentoSocio = 0.1;
-    return descuentoSocio;
+    return esSocio ? configuracionPrecios.descuentos.socio : 0;
 }
 
 function descontarTemporada (temporada) {
-    let descuentoPorTemporada = 1;
-    switch (temporada) {
-        case "media":
-            descuentoPorTemporada = 0.1;
-            break;
-        case "baja":
-            descuentoPorTemporada = 0.3
-            break;
-    }
-    return descuentoPorTemporada;
+    return configuracionPrecios.descuentos.temporada[temporada] ?? 0;
 }
