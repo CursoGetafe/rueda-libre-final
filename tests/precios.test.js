@@ -41,7 +41,7 @@ function calcularEsperado({ dias, tipo, extras = [], esSocio = false, temporada 
     }
 
     extras.forEach(extra => {
-        total += precios.extras[extra] ?? 0;
+        total += precios.extras[extra].precio ?? 0;
     });
 
     let descuentoDuracion = 0;

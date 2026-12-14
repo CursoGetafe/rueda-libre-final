@@ -16,22 +16,70 @@
             "baja": 0.25
         }
     },
-    "precios": {
+    "preciosBase": {
         "tipoBici": {
-            "urbana": 7,
-            "plegable": 10,
-            "montaña": 13,
-            "electrica": 20
+            "urbana": {
+                "precio": 7,
+                "nombre": "Urbana",
+                "stock": 10
+            },
+            "plegable": {
+                "precio": 10,
+                "nombre": "Plegable",
+                "stock": 10
+            },
+            "montana": {
+                "precio": 13,
+                "nombre": "Montaña",
+                "stock": 10
+            },
+            "electrica": {
+                "precio": 20,
+                "nombre": "Eléctrica",
+                "stock": 10
+            }
         },
         "extras": {
-            "casco": 3,
-            "agua": 1.5,
-            "candado": 2,
-            "soporteMovil": 2.5,
-            "cesta": 3,
-            "sillaBebe": 6,
-            "seguroRobo": 5,
-            "kitReparacion": 3.5
+            "casco": {
+                "precio": 3,
+                "nombre": "Casco",
+                "stock": 100
+            },
+            "agua": {
+                "precio": 1.5,
+                "nombre": "Agua",
+                "stock": 1000
+            },
+            "candado": {
+                "precio": 2,
+                "nombre": "Candado",
+                "stock": 1000
+            },
+            "soporteMovil": {
+                "precio": 2.5,
+                "nombre": "Soporte para Movil",
+                "stock": 1000
+            },
+            "cesta": {
+                "precio": 3,
+                "nombre": "Cesta",
+                "stock": 100
+            },
+            "sillaBebe": {
+                "precio": 6,
+                "nombre": "Silla de Bebe",
+                "stock": 10
+            },
+            "seguroRobo": {
+                "precio": 5,
+                "nombre": "Seguro de Robo",
+                "stock": -1
+            },
+            "kitReparacion": {
+                "precio": 3.5,
+                "nombre": "Kit de Reparacion",
+                "stock": 100
+            }
         }
     }
 }

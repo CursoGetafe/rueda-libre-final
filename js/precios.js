@@ -46,14 +46,14 @@ function calcularPrecioFinal(dias, tipo, extras = []) {
 function calcularExtras(extras) {
     let total = 0;
     extras.forEach(elementoExtra => {
-        const precioExtra = configuracionPrecios.precios.extras[elementoExtra];
+        const precioExtra = configuracionPrecios.preciosBase.extras[elementoExtra].precio;
         if (typeof precioExtra === "number") total += precioExtra;
     });
     return total;
 }
 
 function obtenerPrecioTipo(tipo) {
-    const precioTipo = configuracionPrecios.precios.tipoBici[tipo];
+    const precioTipo = configuracionPrecios.preciosBase.tipoBici[tipo].precio;
     return typeof precioTipo === "number" ? precioTipo : 0;
 }
 
