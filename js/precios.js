@@ -14,7 +14,7 @@ export function redondear(numero, decimales = 2) {
 }
 
 export function formatoEuro(precio) {
-    return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(precio);
+    return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" }).format(precio);
 }
 
 
@@ -69,18 +69,3 @@ function calcularSuplemento(precioBici, suplemento) {
 function calcularIva(precioBici) {
     return calcularSuplemento(precioBici, IVA);
 }
-
-const elementoPrecio = typeof document !== "undefined"
-    ? document.getElementById("precio-muestra")
-    : null;
-
-if (elementoPrecio) {
-    elementoPrecio.textContent = formatoEuro(calcularPresupuesto({
-        dias: 3,
-        tipo: "montaña",
-        extras: ["casco", "agua"]
-    }));
-}
-
-
-

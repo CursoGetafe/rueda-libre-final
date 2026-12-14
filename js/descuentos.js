@@ -10,6 +10,7 @@ export function calcularDescuentoTotal(precio, dias, esSocio, temporada) {
 
 function descontarDuracion (dias) {
     const descuentos = configuracionPrecios.descuentos.duracion;
+    if (dias < 5) return 0;
     if (dias >= 5 && dias <= 10) return descuentos.cincoDiezDias;
     if (dias <= 20) return descuentos.menosVeinteDias;
     return descuentos.masVeinteDias;

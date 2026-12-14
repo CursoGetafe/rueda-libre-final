@@ -11,6 +11,7 @@
         },
         "socio": 0.1,
         "temporada": {
+            "alta": 0,
             "media": 0.15,
             "baja": 0.25
         }
