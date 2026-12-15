@@ -8,13 +8,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <script type="module">
-    import { ALQUILER } from "./js/precios.js";
+    import { ALQUILER, SERVICIOS } from "./js/precios.js";
     import Bici from "./js/clases/bici.js";
+    import Servicio from "./js/clases/servicio.js";
+
+    const moneda = "€"
+
+    // Llenando la tabla Servicios
+    const tablaServicios = document.getElementById("tabla_servicios");
+    const tableServicios_tbody = tablaServicios.querySelector("tbody");
+
+    Object.entries(SERVICIOS).forEach(s => {
+      const servicio = new Servicio(s[1].nombre, s[1].precio);
+      console.log("servicio", servicio)
+
+
+      const tr = document.createElement("tr");
+
+      let td = document.createElement("td");
+      td.textContent = servicio.nombre;
+      tr.appendChild(td)
+
+
+      td = document.createElement("td");
+      td.textContent = servicio.precio + " " + moneda;
+      tr.appendChild(td)
+
+
+      tableServicios_tbody.appendChild(tr)
+
+    })
+
+
+
+    // Llenando la tabla Alquiler
 
     const tablaAlquiler = document.getElementById("tabla_alquiler");
     const tbody = tablaAlquiler.querySelector("tbody");
 
-    const moneda = "€"
 
     Object.entries(ALQUILER).forEach(m => {
       const bici = new Bici(1,
@@ -126,7 +157,7 @@
 
     <section id="tarifas-taller" class="tarifas" aria-labelledby="titulo-taller">
       <figure class="tabla__contenedor">
-        <table class="tabla tabla--compacta">
+        <table class="tabla tabla--compacta" id="tabla_servicios">
           <caption id="titulo-taller" class="tabla__caption">
             Precios orientativos del taller.
           </caption>
@@ -137,22 +168,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Revisión básica</th>
-              <td>25€</td>
-            </tr>
-            <tr>
-              <th scope="row">Cambio de cámara</th>
-              <td>12€</td>
-            </tr>
-            <tr>
-              <th scope="row">Ajuste de frenos</th>
-              <td>15€</td>
-            </tr>
-            <tr>
-              <th scope="row">Revisión de batería y motor</th>
-              <td>30€</td>
-            </tr>
+            <!-- Filas generadas dinámicamente -->
           </tbody>
           <tfoot>
             <tr>
