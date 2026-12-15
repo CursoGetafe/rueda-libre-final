@@ -32,6 +32,62 @@
             "sillaBebe": 6,
             "seguroRobo": 5,
             "kitReparacion": 3.5
+    },
+    "alquiler": {
+      "biciUrbana": {
+        "marca": "Orbea",
+        "modelo": "Carpe",
+        "tipo": "urbana",
+        "nombre": "Orbea Carpe",
+        "precios": {
+          "hora": 40,
+          "dia": 2,
+          "finde": 3
         }
+      },
+      "biciPlegable": {
+        "marca": "Brompton",
+        "modelo": "M6L",
+        "tipo": "plegable",
+        "nombre": "Brompton M6L",
+        "precios": {
+          "hora": 40,
+          "dia": 2,
+          "finde": 3
+        }
+      },
+      "biciMontaña": {
+        "marca": "Specialized",
+        "modelo": "Rockhopper",
+        "tipo": "montaña",
+        "nombre": "Specialized Rockhopper",
+        "precios": {
+          "hora": 40,
+          "dia": 2,
+          "finde": 3
+        }
+      },
+      "biciElectrica": {
+        "marca": "Rad Power Bikes",
+        "modelo": "RadCity 5 Plus",
+        "tipo": "electrica",
+        "nombre": "Rad Power Bikes RadCity 5 Plus",
+        "precios": {
+          "hora": 40,
+          "dia": 2,
+          "finde": 3
+        }
+      }
+    },
+    "taller": {
+      "revision_basica": {
+        "nombre": "Revisión básica",
+        "precio": 25
+      },
+      "cambio_camara": {
+        "nombre": "Cambio de cámara",
+        "precio": 25
+      }
     }
+  }
 }

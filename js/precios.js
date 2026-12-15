@@ -5,6 +5,8 @@ export const TARIFA_BASE = configuracionPrecios.TARIFA_BASE;
 export const IVA = configuracionPrecios.IVA;
 export const SUPLEMENTO_FINDE = configuracionPrecios.SUPLEMENTO_FINDE;
 
+export const ALQUILER = configuracionPrecios.precios.alquiler;
+
 export function redondear(numero, decimales = 2) {
     // numero = 1.005
     // decimales = 2
