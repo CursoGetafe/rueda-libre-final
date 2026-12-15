@@ -1,6 +1,12 @@
 export default class Servicio {
-  constructor(nombre, precio) {
+  #servicios;
+  constructor(nombre, precio, servicios) {
     this.nombre = nombre;
     this.precio = precio;
+    this.#servicios = servicios;
+  }
+
+  calcularPrecio(modeloBici) {
+    console.log("#servicios", this.#servicios);
   }
 }
