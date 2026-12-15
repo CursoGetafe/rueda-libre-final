@@ -6,6 +6,7 @@ export const IVA = configuracionPrecios.IVA;
 export const SUPLEMENTO_FINDE = configuracionPrecios.SUPLEMENTO_FINDE;
 
 export const ALQUILER = configuracionPrecios.precios.alquiler;
+export const SERVICIOS = configuracionPrecios.precios.servicios;
 
 export function redondear(numero, decimales = 2) {
     // numero = 1.005
