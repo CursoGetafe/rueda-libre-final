@@ -1,4 +1,3 @@
-//import { TARIFA_BASE, IVA, redondear, formatoEuro,PresupuestoBicicleta.calcularPresupuesto } from '../js/precios.js';
 import { configuracionPrecios } from '../js/config.js';
 import { PresupuestoBicicleta } from "../js/utils/PresupuestoBicicleta.js";
 

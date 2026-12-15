@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <script type="module">
-    import { ALQUILER, SERVICIOS } from "./js/precios.js";
+    import { PresupuestoBicicleta } from "./js/utils/PresupuestoBicicleta.js";
     import Bici from "./js/clases/bici.js";
     import Servicio from "./js/clases/servicio.js";
 
@@ -18,7 +18,7 @@
     const tablaServicios = document.getElementById("tabla_servicios");
     const tableServicios_tbody = tablaServicios.querySelector("tbody");
 
-    Object.entries(SERVICIOS).forEach(s => {
+    Object.entries(PresupuestoBicicleta.SERVICIOS).forEach(s => {
       const servicio = new Servicio(s[1].nombre, s[1].precio);
       console.log("servicio", servicio)
 
@@ -47,7 +47,7 @@
     const tbody = tablaAlquiler.querySelector("tbody");
 
 
-    Object.entries(ALQUILER).forEach(m => {
+    Object.entries(PresupuestoBicicleta.ALQUILER).forEach(m => {
       const bici = new Bici(1,
         {
           precio_hora: m[1].precios.hora,

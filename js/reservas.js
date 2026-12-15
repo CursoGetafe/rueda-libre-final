@@ -1,5 +1,5 @@
 import { configuracionPrecios } from "./config.js";
-import { formatoEuro } from "./precios.js";
+import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 function crearElementoExtras(idElemento, nombreElemento, precioElemento) {
     const elementoBase = document.createElement("li");
@@ -15,7 +15,7 @@ function crearElementoExtras(idElemento, nombreElemento, precioElemento) {
     const elementoLabel = document.createElement("label");
     elementoLabel.htmlFor = `extra-${idElemento}`;
     elementoLabel.classList += `formulario__label formulario__label--opcion`;
-    elementoLabel.innerText = `${nombreElemento} - ${formatoEuro(precioElemento)}`;
+    elementoLabel.innerText = `${nombreElemento} - ${PresupuestoBicicleta.formatoEuro(precioElemento)}`;
 
     elementoBase.appendChild(elementoInput);
     elementoBase.appendChild(elementoLabel);

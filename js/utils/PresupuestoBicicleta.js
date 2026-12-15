@@ -23,22 +23,6 @@ export class PresupuestoBicicleta {
         
         const subtotalConSuplementos = this.#calcularPrecioFinal(dias, tipo, extras);
         const conDescuentos = this.calcularDescuentoTotal(subtotalConSuplementos, dias, esSocio, temporada);
-        //const totalConIva = this.#calcularIva(conDescuentos);
-
-        const objeto = {
-            "entrada": {
-                "dias": dias,
-                "tipo": tipo,
-                "extras": extras,
-                "socio": esSocio,
-                "temporada": temporada
-            },
-            "precioFinal": subtotalConSuplementos,
-            "precioDescuento": conDescuentos,
-            "totalConIva": conDescuentos
-        }
-        //console.log(objeto);
-
         return this.redondear(conDescuentos);
     }
 
