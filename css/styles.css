@@ -1,47 +1,66 @@
-/* ==========================
-   RUEDA LIBRE · estilos.css
+/* ==========================================================================
+   RUEDA LIBRE · styles.css
    Equipo: NOMBRE DEL EQUIPO
-   ========================== */
+
+   ÍNDICE
+   0. Variables (:root) y reset base
+   1. Layout global, cabecera (.header) y pie de página (.footer)
+   2. Componentes compartidos (títulos, tarjetas, botones y enlaces)
+   3. Páginas principales
+      3.1 Inicio (index.html)
+      3.2 Servicios y glosario (servicios.html)
+   4. Páginas específicas
+      4.1 Tarifas y horarios (tarifas.html)
+      4.2 Galería (galeria.html)
+      4.3 Reservas (reservas.html)
+      4.4 Sede y contacto (contacto.html)
+      4.5 Preguntas frecuentes (faq.html)
+   ========================================================================== */
+
+/* ==========================================================================
+   BLOQUE 0 · VARIABLES Y RESET BASE
+   ========================================================================== */
 
 :root {
-  /*Colores de marca y fondos*/
-
+  /* Colores de marca y fondos */
   --color-primario: #1a7f5a; /* Verde bosque corporativo */
   --color-primario-oscuro: #136144; /* Hover y fondo del footer */
   --color-secundario: #f59e0b; /* Ámbar para acentos y llamadas de atención */
   --color-secundario-oscuro: #d97706; /* Hover para elementos con fondo secundario */
-  --color-acento: #1bd490; /*(menta vibrante para detalles y enlaces destacados)*/
-  --color-menta-suave: #e6f7f0; /* (para fondos de botones secundarios o etiquetas)*/
-  --color-fondo: #f0f9f5; /*(menta muy pálido para el fondo general de .page)*/
-  --color-superficie: #ffffff; /*(blanco puro para las tarjetas)*/
-  --color-cristal: rgba(255, 255, 255, 0.75); /*desenfoque translucido*/
+  --color-acento: #1bd490; /* Menta vibrante para detalles y enlaces destacados */
+  --color-menta-suave: #e6f7f0; /* Fondos de etiquetas, avisos y píldora del menú */
+  --color-fondo: #f0f9f5; /* Menta muy pálido para el fondo general de .page */
+  --color-superficie: #ffffff; /* Blanco puro para las tarjetas */
+  --color-cristal: rgba(
+    255,
+    255,
+    255,
+    0.75
+  ); /* Fondo translúcido para glassmorphism */
 
-  /*Textos y bordes*/
+  /* Textos y bordes */
+  --color-texto: #1c2b26; /* Verde carbón oscuro para lectura cómoda */
+  --color-borde: #cce8dc; /* Borde menta sutil para enmarcar tarjetas */
 
-  --color-texto: #1c2b26; /*(verde carbón oscuro, cansa menos la vista que el negro puro)*/
-  --color-borde: #cce8dc; /*(borde menta sutil para enmarcar tarjetas)*/
-
-  /*Sombras y radios de borde*/
-
+  /* Sombras y radios de borde */
   --sombra-suave:
     0 0.35rem 1rem rgba(19, 97, 68, 0.14),
     0 0.125rem 0.35rem rgba(19, 97, 68, 0.08);
   --sombra-media:
     0 0.75rem 1.75rem rgba(19, 97, 68, 0.22),
     0 0.25rem 0.6rem rgba(19, 97, 68, 0.12);
-  --radio-md: 0.75rem; /*para tarjetas*/
-  --radio-pill: 9999px; /*para botones redondeados*/
+  --radio-md: 0.75rem; /* Tarjetas y contenedores */
+  --radio-pill: 9999px; /* Botones y etiquetas redondeadas */
 
-  /*Tipografía y transición*/
-
+  /* Tipografía y transición */
   --fuente-principal: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --transicion: all 0.2s ease-in-out;
 
-  /*Layout y medidas*/
-
+  /* Layout y medidas */
   --ancho-maximo: 75rem; /* 1200px aprox. para centrar el contenido */
 }
 
+/* Reset general */
 *,
 *::before,
 *::after {
@@ -50,6 +69,7 @@
   padding: 0;
 }
 
+/* Margen superior al saltar a anclas con cabecera sticky */
 html {
   scroll-padding-top: 7rem;
 }
@@ -60,6 +80,7 @@ html {
   }
 }
 
+/* Elementos multimedia responsivos */
 img,
 picture,
 video,
@@ -73,6 +94,11 @@ video {
   height: auto;
 }
 
+/* ==========================================================================
+   BLOQUE 1 · LAYOUT GLOBAL, CABECERA Y PIE DE PÁGINA
+   ========================================================================== */
+
+/* Contenedor principal de página (sticky footer) */
 .page {
   min-height: 100vh;
   min-height: 100dvh;
@@ -80,7 +106,6 @@ video {
   color: var(--color-texto);
   background-color: var(--color-fondo);
   line-height: 1.6;
-
   display: flex;
   flex-direction: column;
 }
@@ -96,6 +121,13 @@ video {
   gap: 3rem;
 }
 
+/*
+.main:has(.hero) {
+  gap: 5rem;
+  padding-block: 3.5rem 5rem;
+}*/
+
+/* Cabecera flotante con efecto cristal y navegación */
 .header {
   position: sticky;
   top: 1rem;
@@ -170,8 +202,7 @@ video {
   font-weight: 600;
 }
 
-/*Cierre del Bloque 1: Pie de página (.footer)*/
-
+/* Pie de página (.footer) */
 .footer {
   background-color: var(--color-primario-oscuro);
   color: var(--color-superficie);
@@ -182,7 +213,7 @@ video {
   text-align: center;
   gap: 1.5rem;
 
-  /* Estilo tarjeta flotante alineada con .main */
+  /* Tarjeta flotante alineada con .main */
   width: calc(100% - 3rem);
   max-width: calc(var(--ancho-maximo) - 3rem);
   margin: 0 auto 1.5rem;
@@ -241,11 +272,15 @@ video {
   color: var(--color-menta-suave);
 }
 
-/*Bloque 2 titulos*/
+/* ==========================================================================
+   BLOQUE 2 · COMPONENTES COMPARTIDOS
+   ========================================================================== */
 
+/* Títulos principales (h1), secundarios (h2) y subtítulos (h3) */
 .hero__titulo,
 .servicios__titulo,
 .tarifas__titulo,
+.galeria__titulo,
 .reserva__titulo,
 .contacto__titulo,
 .faq__titulo {
@@ -269,6 +304,7 @@ video {
   color: var(--color-primario-oscuro);
 }
 
+/* Tarjetas base y elevación interactiva */
 .razones__item,
 .resumen,
 .testimonio,
@@ -278,7 +314,8 @@ video {
 .contacto,
 .como-llegar,
 .formulario__grupo,
-.faq__acordeon {
+.faq__acordeon,
+.producto {
   background-color: var(--color-superficie);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-md);
@@ -289,11 +326,14 @@ video {
 
 .razones__item:hover,
 .servicio:hover,
-.faq__acordeon:hover {
+.faq__acordeon:hover,
+.producto:hover,
+.producto:focus-within {
   transform: translateY(-4px);
   box-shadow: var(--sombra-media);
 }
 
+/* Botones y llamadas a la acción */
 .hero__acciones-link,
 .servicio__link,
 .formulario__boton {
@@ -339,6 +379,7 @@ video {
   background-color: var(--color-secundario-oscuro);
 }
 
+/* Enlaces de texto integrados en contenido */
 .contacto__link,
 .mapa__link,
 .faq__link {
@@ -358,15 +399,30 @@ video {
   border-radius: 0.25rem;
 }
 
-/* Página de Inicio .hero */
+/* ==========================================================================
+   BLOQUE 3 · PÁGINAS PRINCIPALES
+   ========================================================================== */
 
+/* ----------------------------------
+   3.1 INICIO (index.html)
+   ---------------------------------- */
+
+/* Sección Hero (texto a la izquierda, imagen a la derecha) */
 .hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  align-items: center;
+  text-align: left;
+  gap: 2rem 2.5rem;
+}
+
+.hero__contenido {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 1.5rem;
+  align-items: flex-start;
+  gap: 1.25rem;
 }
+
 .hero__parrafo {
   max-width: 55ch;
   font-size: 1.125rem;
@@ -376,11 +432,12 @@ video {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
 }
 
 .hero__image {
+  width: 100%;
   border-radius: var(--radio-md);
   box-shadow: var(--sombra-media);
 }
@@ -391,6 +448,7 @@ video {
   opacity: 0.8;
 }
 
+/* Razones para elegirnos */
 .razones {
   display: flex;
   flex-direction: column;
@@ -414,6 +472,7 @@ video {
   color: var(--color-primario-oscuro);
 }
 
+/* Resumen y testimonio */
 .resumen,
 .testimonio {
   display: flex;
@@ -439,7 +498,9 @@ video {
   font-style: normal;
 }
 
-/* Página Servicios  */
+/* ----------------------------------
+   3.2 SERVICIOS Y GLOSARIO (servicios.html)
+   ---------------------------------- */
 
 .servicios {
   display: flex;
@@ -485,6 +546,7 @@ video {
   gap: 0.4rem;
 }
 
+/* Subcuadrícula de modelos de bicicleta dentro de Alquiler */
 .servicio__list--modelos {
   list-style: none;
   padding-left: 0;
@@ -515,6 +577,7 @@ video {
   margin-top: 0;
 }
 
+/* Glosario del cliente */
 .glosario {
   display: flex;
   flex-direction: column;
@@ -538,9 +601,13 @@ video {
   border-left: 2px solid var(--color-secundario);
 }
 
-/* ==========================
-   BLOQUE 4 · TARIFAS
-   ========================== */
+/* ==========================================================================
+   BLOQUE 4 · PÁGINAS ESPECÍFICAS
+   ========================================================================== */
+
+/* ----------------------------------
+   4.1 TARIFAS Y HORARIOS (tarifas.html)
+   ---------------------------------- */
 
 .tarifas,
 .horario {
@@ -597,6 +664,7 @@ video {
   color: var(--color-primario-oscuro);
   font-weight: 600;
 }
+
 .tabla tbody td[colspan] {
   text-align: center;
 }
@@ -628,9 +696,82 @@ video {
   border-top: 2px solid var(--color-secundario);
 }
 
-/* ==========================
-   BLOQUE 4 · RESERVAS
-   ========================== */
+/* ----------------------------------
+   4.2 GALERÍA (galeria.html)
+   ---------------------------------- */
+
+.galeria {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.galeria__list {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.producto {
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.producto__link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  border-radius: inherit;
+}
+
+.producto__link:focus-visible {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: -3px;
+}
+
+.producto__figura {
+  overflow: hidden;
+  border-radius: calc(var(--radio-md) - 0.25rem);
+}
+
+.producto__imagen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: var(--transicion);
+}
+
+.producto__link:hover .producto__imagen,
+.producto__link:focus-visible .producto__imagen {
+  transform: scale(1.05);
+}
+
+.producto__nombre {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--color-primario-oscuro);
+}
+
+.producto__precio {
+  margin-top: auto;
+  align-self: flex-start;
+  background-color: var(--color-secundario);
+  color: var(--color-texto);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radio-pill);
+}
+
+/* ----------------------------------
+   4.3 RESERVAS (reservas.html)
+   ---------------------------------- */
 
 .reserva,
 .formulario {
@@ -659,6 +800,7 @@ video {
   gap: 0.4rem;
 }
 
+/* Elementos que ocupan todo el ancho de la cuadrícula */
 .formulario__subgrupo,
 .formulario__campo:has(.formulario__control--textarea),
 .formulario__campo--checkbox {
@@ -741,4 +883,172 @@ video {
   align-self: flex-start;
 }
 
-/*Bloque 4 · Página de Sede y Contacto*/
+/* ----------------------------------
+   4.4 SEDE Y CONTACTO (contacto.html)
+   ---------------------------------- */
+
+.contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contacto__datos {
+  font-style: normal;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+/* Fichas destacadas con remate lateral ámbar */
+.contacto__info,
+.como-llegar__item {
+  background-color: var(--color-fondo);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--color-secundario);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+}
+
+.como-llegar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.como-llegar__list,
+.como-llegar__extras {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.como-llegar__texto {
+  background-color: var(--color-menta-suave);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Mapa interactivo */
+.mapa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.mapa__iframe {
+  width: 100%;
+  height: 22rem;
+  border: 1px solid var(--color-borde);
+  border-radius: calc(var(--radio-md) - 0.25rem);
+}
+
+.mapa__caption {
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+/* ----------------------------------
+   4.5 PREGUNTAS FRECUENTES (faq.html)
+   ---------------------------------- */
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Bloques multimedia (vídeo y audio) */
+.video,
+.audio {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-md);
+  box-shadow: var(--sombra-suave);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.video__reproductor {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radio-md) - 0.25rem);
+  background-color: #000000;
+}
+
+.audio {
+  border-left: 4px solid var(--color-secundario);
+}
+
+.audio__reproductor {
+  width: 100%;
+  display: block;
+}
+
+.video__caption,
+.audio__caption {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* Cuadrícula de acordeones */
+.faq__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.faq__acordeon[open] {
+  border-color: var(--color-primario);
+}
+
+.faq__pregunta {
+  font-weight: 600;
+  color: var(--color-primario-oscuro);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Oculta la flecha nativa en Safari */
+.faq__pregunta::-webkit-details-marker {
+  display: none;
+}
+
+/* Icono dinámico + / − */
+.faq__pregunta::after {
+  content: "+";
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.faq__acordeon[open] .faq__pregunta::after {
+  content: "−";
+  color: var(--color-primario);
+}
+
+.faq__pregunta:focus-visible {
+  outline: 2px solid var(--color-primario-oscuro);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+.faq__respuesta {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-borde);
+}
