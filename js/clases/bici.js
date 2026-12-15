@@ -1,10 +1,11 @@
-export default class Bici {
+export class Bici {
   constructor(
     tipo,
     { precio_hora = 0, precio_dia = 0, precio_semana = 0 },
     nombre = "",
-    iva = 0,
+    id = 0,
   ) {
+    this.id = id;
     this.precio_dia = precio_dia;
     this.precio_hora = precio_hora;
     this.precio_semana = precio_semana;
@@ -18,6 +19,10 @@ export default class Bici {
     this.iva = n;
   }
 
+  coste(ndays) {
+    return this.precio_dia * ndays;
+  }
+
   formatoEuro(precio) {
     return new Intl.NumberFormat("es-ES", {
       style: "currency",
@@ -26,53 +31,60 @@ export default class Bici {
     }).format(precio);
   }
 
-//   calcularPresupuesto({
-//     dias,
-//     extras = [],
-//     esSocio = false,
-//     temporada = "alta",
-//   }) {
-//     let precioFinal = calcularPrecioFinal(dias, this.tipo, extras);
-//     let descuentoSobreFinal = calcularDescuentoTotal(
-//       precioFinal,
-//       dias,
-//       esSocio,
-//       temporada,
-//     );
-//     return redondear(descuentoSobreFinal);
-//   }
+  //   calcularPresupuesto({
+  //     dias,
+  //     extras = [],
+  //     esSocio = false,
+  //     temporada = "alta",
+  //   }) {
+  //     let precioFinal = calcularPrecioFinal(dias, this.tipo, extras);
+  //     let descuentoSobreFinal = calcularDescuentoTotal(
+  //       precioFinal,
+  //       dias,
+  //       esSocio,
+  //       temporada,
+  //     );
+  //     return redondear(descuentoSobreFinal);
+  //   }
 
-//   calcularPrecioFinal(dias, extras = []) {
-//     const fecha = new Date();
-//     let diaSemanaActual = fecha.getUTCDay();
-//     let totalDias = diaSemanaActual + dias;
-//     let precioTotal = 0;
-//     while (diaSemanaActual < totalDias) {
-//       let diaActualBucle = diaSemanaActual % 7;
-//       if (diaActualBucle == 0 || diaActualBucle == 6) {
-//         precioTotal += calcularSuplemento(
-//           obtenerPrecioTipo(this.tipo),
-//           SUPLEMENTO_FINDE,
-//         );
-//       } else {
-//         precioTotal += obtenerPrecioTipo(this.tipo);
-//       }
-//       ++diaSemanaActual;
-//     }
-//     return precioTotal + calcularExtras(extras);
-//   }
+  //   calcularPrecioFinal(dias, extras = []) {
+  //     const fecha = new Date();
+  //     let diaSemanaActual = fecha.getUTCDay();
+  //     let totalDias = diaSemanaActual + dias;
+  //     let precioTotal = 0;
+  //     while (diaSemanaActual < totalDias) {
+  //       let diaActualBucle = diaSemanaActual % 7;
+  //       if (diaActualBucle == 0 || diaActualBucle == 6) {
+  //         precioTotal += calcularSuplemento(
+  //           obtenerPrecioTipo(this.tipo),
+  //           SUPLEMENTO_FINDE,
+  //         );
+  //       } else {
+  //         precioTotal += obtenerPrecioTipo(this.tipo);
+  //       }
+  //       ++diaSemanaActual;
+  //     }
+  //     return precioTotal + calcularExtras(extras);
+  //   }
 
-//   calcularExtras(extras) {
-//     let total = 0;
-//     extras.forEach((elementoExtra) => {
-//       const precioExtra = configuracionPrecios.precios.extras[elementoExtra];
-//       if (typeof precioExtra === "number") total += precioExtra;
-//     });
-//     return total;
-//   }
+  //   calcularExtras(extras) {
+  //     let total = 0;
+  //     extras.forEach((elementoExtra) => {
+  //       const precioExtra = configuracionPrecios.precios.extras[elementoExtra];
+  //       if (typeof precioExtra === "number") total += precioExtra;
+  //     });
+  //     return total;
+  //   }
 
-//   obtenerPrecioTipo() {
-//     const precioTipo = configuracionPrecios.precios.tipoBici[this.tipo];
-//     return typeof precioTipo === "number" ? precioTipo : 0;
-//   }
+  //   obtenerPrecioTipo() {
+  //     const precioTipo = configuracionPrecios.precios.tipoBici[this.tipo];
+  //     return typeof precioTipo === "number" ? precioTipo : 0;
+  //   }
 }
+
+export class BiciElectrica extends Bici {
+  constructor() {
+    super();
+  }
+}
+export default { Bici, BiciElectrica };
