@@ -6,6 +6,16 @@
     <title>Galería · Rueda Libre</title>
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
+    <style>
+      .button_link{
+        background-color: rgb(141, 4, 4);
+        color: white;
+        border: 1px dashed red;
+        padding: 10px;
+        width: auto;
+        float: right;
+      }
+    </style>
   </head>
 
   <body id="galeria" class="page">
@@ -43,7 +53,7 @@
             >
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="reservas.html">Reserva</a>
+            <a class="nav__link" href="reservas.html?modelo=urbana">Reserva</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="contacto.html">Contacto</a>
@@ -61,12 +71,12 @@
         class="galeria"
         aria-labelledby="titulo-galeria"
       >
-        <h1 id="titulo-galeria" class="galeria__titulo">Galería de imágenes</h1>
+        <h1 id="titulo-galeria" class="galeria__titulo">Nuestros Modelos</h1>
 
         <ul class="galeria__list">
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-urbana">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -81,13 +91,14 @@
                   Bicicleta eléctrica Urbana
                 </h2>
                 <p class="producto__precio">Desde 6€ / hora</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-montana">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -102,13 +113,14 @@
                   Bicicleta eléctrica Montaña
                 </h2>
                 <p class="producto__precio">Desde 9€ / hora</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-plegable">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -123,13 +135,14 @@
                   Bicicleta eléctrica Plegable
                 </h2>
                 <p class="producto__precio">Desde 5€ / hora</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-taller">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -144,13 +157,14 @@
                   Revisión básica de taller
                 </h2>
                 <p class="producto__precio">25€</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-camara">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -166,13 +180,14 @@
                   Cambio de cámara y cubierta
                 </h2>
                 <p class="producto__precio">12€</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-frenos">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -188,13 +203,14 @@
                   Ajuste de frenos y cambios
                 </h2>
                 <p class="producto__precio">15€</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-bateria">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -210,13 +226,14 @@
                   Revisión de batería y motor
                 </h2>
                 <p class="producto__precio">30€</p>
-              </a>
+                <a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
+              </div>
             </article>
           </li>
 
           <li class="galeria__item">
             <article class="producto" aria-labelledby="producto-ruta">
-              <a href="reservas.html" class="producto__link">
+              <div class="producto__link">
                 <figure class="producto__figura">
                   <img
                     src="assets/multimedia/bici-montana-400.webp"
@@ -231,7 +248,7 @@
                 <h2 id="producto-ruta" class="producto__nombre">
                   Ruta guiada en Getafe
                 </h2>
-                <p class="producto__precio">50€</p>
+                <p class="producto__precio">50€</p><a class="button_link" href="reservas.html?modelo=urbana">Reservar</a>
               </a>
             </article>
           </li>

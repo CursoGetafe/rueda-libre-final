@@ -8,6 +8,43 @@
   <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
 
   <title>Reservas · Rueda Libre</title>
+  <script type="module">
+    const parametros = new URLSearchParams(window.location.search);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // Evitar fechas de reserva pasadas
+      const formulario = document.querySelector(".formulario");
+      const fecha = formulario.elements.namedItem("fecha");
+      const hoy = new Date();
+      fecha.min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+
+      // Manejo de parametros URL
+      parametros.forEach((valor, nombre) => {
+        const campos = formulario.elements.namedItem(nombre);
+        if (!campos) return;
+
+        if (campos instanceof RadioNodeList) {
+          const opcion = Array.from(campos).find((campo) => campo.value === valor);
+          if (opcion) opcion.checked = true;
+        } else if (campos instanceof HTMLInputElement && campos.type === "checkbox") {
+          campos.checked = valor === "true" || valor === "1" || valor === "on";
+        } else {
+          campos.value = valor;
+        }
+      });
+
+      const servicio = parametros.get("servicio") ?? parametros.get("service");
+      if (servicio) formulario.elements.namedItem("servicio").value = servicio;
+
+      const modelo = parametros.get("modelo") ?? parametros.get("model");
+      if (modelo) {
+        const opcion = formulario.querySelector(`input[name="modelo"][value="${CSS.escape(modelo)}"]`);
+        if (opcion) opcion.checked = true;
+      }
+
+    });
+  </script>
 </head>
 
 <body id="reservas" class="page">
