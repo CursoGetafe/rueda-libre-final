@@ -4,10 +4,13 @@
 <head>
   <meta charset="utf-8" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <script type="module">
     import { ALQUILER } from "./js/precios.js";
+    import Bici from "./js/clases/bici.js";
+
 
     console.log("ALQUILER:", ALQUILER);
 
@@ -17,23 +20,31 @@
     const moneda = "€"
 
     Object.entries(ALQUILER).forEach(m => {
-      console.log("modelo", m)
+      const bici = new Bici(1,
+        {
+          precio_hora: m[1].precios.hora,
+          precio_dia: m[1].precios.dia,
+          precio_semana: m[1].precios.finde
+        },
+        m[1].nombre,
+        4);
+
       const tr = document.createElement("tr");
 
       let td = document.createElement("td");
-      td.textContent = m[1].nombre;
+      td.textContent = bici.nombre;
       tr.appendChild(td)
 
       td = document.createElement("td");
-      td.textContent = m[1].precios.hora + " " + moneda;
+      td.textContent = bici.precio_hora + " " + moneda;
       tr.appendChild(td)
 
       td = document.createElement("td");
-      td.textContent = m[1].precios.dia + " " + moneda;
+      td.textContent = bici.precio_dia + " " + moneda;
       tr.appendChild(td)
 
       td = document.createElement("td");
-      td.textContent = m[1].precios.finde + " " + moneda;
+      td.textContent = bici.precio_semana + " " + moneda;
       tr.appendChild(td)
 
       tbody.appendChild(tr)

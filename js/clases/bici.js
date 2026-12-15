@@ -1,4 +1,4 @@
-class Bici {
+export default class Bici {
   constructor(
     tipo,
     { precio_hora = 0, precio_dia = 0, precio_semana = 0 },
@@ -9,7 +9,7 @@ class Bici {
     this.precio_hora = precio_hora;
     this.precio_semana = precio_semana;
     this.tipo = tipo;
-    this.iva = iva;
+    // this.iva = iva;
     this.nombre = nombre;
     this.precioFormato = this.formatoEuro(this.precio);
   }
