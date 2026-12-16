@@ -19,9 +19,8 @@ export class PresupuestoBicicleta {
         }).format(precio);
     }
 
-    static calcularPresupuesto({dias, tipo, extras = [], esSocio = false, temporada = "alta"}) {
-        
-        const subtotalConSuplementos = this.#calcularPrecioFinal(dias, tipo, extras);
+    static calcularPresupuesto({dias, tipo, extras = [], esSocio = false, temporada = "alta", fechaReserva = new Date()}) { 
+        const subtotalConSuplementos = this.#calcularPrecioFinal(dias, tipo, extras, fechaReserva);
         const conDescuentos = this.calcularDescuentoTotal(subtotalConSuplementos, dias, esSocio, temporada);
         return this.redondear(conDescuentos);
     }
@@ -54,9 +53,8 @@ export class PresupuestoBicicleta {
     }
 
     // FUNCIONES PRIVADAS DE SUPLEMENTOS E IVA
-    static #calcularPrecioFinal(dias, tipo, extras = []) {
-        const fecha = new Date();
-        let diaSemanaActual = fecha.getUTCDay();
+    static #calcularPrecioFinal(dias, tipo, extras = [], fechaReserva = new Date()) {
+        let diaSemanaActual = fechaReserva.getUTCDay();
         const totalDias = diaSemanaActual + dias;
         let precioTotal = 0;
 
