@@ -4,4 +4,15 @@ if (!respuesta.ok) {
     throw new Error(`No se pudo cargar precios.json: ${respuesta.status}`);
 }
 
-export const configuracionPrecios = await respuesta.json();
+const configuracionPrecios = await respuesta.json();
+
+function extraerDatos(tipoBici) {
+    return configuracionPrecios.preciosBase.tipoBici[tipoBici];
+}
+
+function extraerTodasBicis() {
+    return Object.keys(configuracionPrecios.preciosBase.tipoBici);
+}
+
+
+export { configuracionPrecios, extraerDatos, extraerTodasBicis }
