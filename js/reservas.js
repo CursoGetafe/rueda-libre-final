@@ -82,7 +82,18 @@ function cargarTipoBici(tipoBici) {
 }
 
 
-const queryString = window.location.search;
-const urlParams = new URLSearchParams(queryString);
-const tipoBici = urlParams.get('tipoBici');
-cargarTipoBici(tipoBici);
+try {
+    const urlParams = new URLSearchParams(window.location.search);
+    let tipoBici = urlParams.get("tipoBici");
+    if (!tipoBici) {
+        //throw new Error("Falta el parámetro 'tipoBici' en la URL.");
+        //window.location.href = `galeria.html`;
+        tipoBici = "urbana";
+    }
+    localStorage.setItem("tipoBici", tipoBici);
+    cargarTipoBici(tipoBici);
+} catch (error) {
+    let errorMsg = `Error al cargar el tipo de bici:\n ${error}`;
+    console.error(errorMsg);
+    //window.location.href = `index.html`;
+}
