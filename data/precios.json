@@ -20,23 +20,31 @@
         "tipoBici": {
             "urbana": {
                 "precio": 7,
-                "nombre": "Urbana",
-                "stock": 10
+                "nombre": "Bicicleta Urbana",
+                "descripcion": "Bicicleta para ir por ciudad.",
+                "stock": 10,
+                "imgUrl": "assets/multimedia/bici-urbana-400.webp"
             },
             "plegable": {
                 "precio": 10,
-                "nombre": "Plegable",
-                "stock": 10
+                "nombre": "Bicicleta Plegable",
+                "descripcion": "Bicicleta facil de recoger para usar en viajes.",
+                "stock": 10,
+                "imgUrl": "assets/multimedia/bici-plegable-400.webp"
             },
             "montana": {
                 "precio": 13,
-                "nombre": "Montaña",
-                "stock": 10
+                "nombre": "Bicicleta de Montaña",
+                "descripcion": "Bicicleta perfecta para ir de ruta por montañas.",
+                "stock": 10,
+                "imgUrl": "assets/multimedia/bici-montana-400.webp"
             },
             "electrica": {
                 "precio": 20,
-                "nombre": "Eléctrica",
-                "stock": 10
+                "nombre": "Bicicleta Eléctrica",
+                "descripcion": "Bicicleta perfecta para no pedalear.",
+                "stock": 10,
+                "imgUrl": "assets/multimedia/bici-electrica-400.webp"
             }
         },
         "extras": {
