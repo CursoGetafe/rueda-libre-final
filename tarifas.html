@@ -13,6 +13,23 @@
     import Servicio from "./js/clases/servicio.js";
 
     const moneda = "€"
+    const selectorIva = document.getElementById("mostrar-iva");
+    const porcentajeIva = document.getElementById("porcentaje-iva");
+    porcentajeIva.textContent = PresupuestoBicicleta.IVA;
+
+    function crearCeldaPrecio(precio) {
+      const td = document.createElement("td");
+      td.dataset.precioBase = precio;
+      td.textContent = formatearPrecio(precio);
+      return td;
+    }
+
+    function formatearPrecio(precio) {
+      const importe = selectorIva.checked
+        ? PresupuestoBicicleta.redondear(precio * (1 + PresupuestoBicicleta.IVA / 100))
+        : precio;
+      return importe + " " + moneda;
+    }
 
     // Llenando la tabla Servicios
     const tablaServicios = document.getElementById("tabla_servicios");
@@ -20,23 +37,15 @@
 
     Object.entries(PresupuestoBicicleta.SERVICIOS).forEach(s => {
       const servicio = new Servicio(s[1].nombre, s[1].precio);
-      console.log("servicio", servicio)
-
-
       const tr = document.createElement("tr");
 
       let td = document.createElement("td");
       td.textContent = servicio.nombre;
       tr.appendChild(td)
 
-
-      td = document.createElement("td");
-      td.textContent = servicio.precio + " " + moneda;
-      tr.appendChild(td)
-
+      tr.appendChild(crearCeldaPrecio(servicio.precio))
 
       tableServicios_tbody.appendChild(tr)
-
     })
 
 
@@ -63,22 +72,18 @@
       td.textContent = bici.nombre;
       tr.appendChild(td)
 
-      td = document.createElement("td");
-      td.textContent = bici.precio_hora + " " + moneda;
-      tr.appendChild(td)
-
-      td = document.createElement("td");
-      td.textContent = bici.precio_dia + " " + moneda;
-      tr.appendChild(td)
-
-      td = document.createElement("td");
-      td.textContent = bici.precio_semana + " " + moneda;
-      tr.appendChild(td)
+      tr.appendChild(crearCeldaPrecio(bici.precio_hora))
+      tr.appendChild(crearCeldaPrecio(bici.precio_dia))
+      tr.appendChild(crearCeldaPrecio(bici.precio_semana))
 
       tbody.appendChild(tr)
     });
 
-
+    selectorIva.addEventListener("change", () => {
+      document.querySelectorAll("[data-precio-base]").forEach(celda => {
+        celda.textContent = formatearPrecio(Number(celda.dataset.precioBase));
+      });
+    });
 
   </script>
 
@@ -123,6 +128,12 @@
       <h1 id="titulo-tarifas" class="tarifas__titulo">Tarifas</h1>
       <p class="tarifas__texto">
         Descubre nuestras tarifas competitivas para alquilar bici eléctrica.
+      </p>
+      <p class="tarifas__texto">
+        <label for="mostrar-iva">
+          <input id="mostrar-iva" type="checkbox" role="switch" />
+          Mostrar precios con IVA (<span id="porcentaje-iva"></span>%)
+        </label>
       </p>
       <figure class="tabla__contenedor">
         <table class="tabla" id="tabla_alquiler">
