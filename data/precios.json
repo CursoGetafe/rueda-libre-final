@@ -146,6 +146,18 @@
       "cambio_camara": {
         "nombre": "Cambio de cámara",
         "precio": 25
+      },
+      "ajuste_frenos": {
+        "nombre": "Ajuste de frenos y cambios",
+        "precio": 15
+      },
+      "revision_bateria_motor": {
+        "nombre": "Revisión de batería y motor",
+        "precio": 30
+      },
+      "ruta_guiada": {
+        "nombre": "Ruta guiada en Getafe",
+        "precio": 50
       }
     }
   }
