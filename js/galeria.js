@@ -1,7 +1,35 @@
 import { extraerDatos, extraerTodasBicis } from "./config.js";
-import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js"
+import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 const galeria_list = document.getElementById("galeria_list");
+const respuestaPlantilla = await fetch(
+    new URL("../templates/galeria-item.html", import.meta.url),
+);
+
+if (!respuestaPlantilla.ok) {
+    throw new Error(
+        `No se pudo cargar la plantilla de galería: ${respuestaPlantilla.status}`,
+    );
+}
+
+const documentoPlantilla = new DOMParser().parseFromString(
+    await respuestaPlantilla.text(),
+    "text/html",
+);
+const plantillaGaleria = documentoPlantilla.querySelector(
+    "#plantilla-galeria-item",
+);
+
+if (
+    !(plantillaGaleria instanceof HTMLTemplateElement) ||
+    !plantillaGaleria.content.firstElementChild
+) {
+    throw new Error("No se encontró el contenido de la plantilla de galería.");
+}
+
+if (!galeria_list) {
+    throw new Error("No se encontró la lista de elementos de la galería.");
+}
 
 for (const tipoBici of extraerTodasBicis()) {
     galeria_list.appendChild(crearElementosGaleria(tipoBici));
@@ -16,51 +44,19 @@ function crearElementosGaleria(tipoBici) {
     //const stock = datos.stock;
     const imgUrl = datos.imgUrl;
 
-    let li = document.createElement("li");
-    li.classList += "galeria__item";
-
-    let article = document.createElement("article");
-    article.classList += "producto";
+    const li = plantillaGaleria.content.firstElementChild.cloneNode(true);
+    const article = li.querySelector("[data-gallery-field='article']");
     article.setAttribute("aria-labelledby", `producto-${tipoBici}`);
-
-    let divContenedor = document.createElement("div");
-    divContenedor.classList += "producto__link";
-
-    let figure = document.createElement("figure");
-    figure.classList += "producto__figura";
-
-    let img = document.createElement("img");
+    const img = li.querySelector("[data-gallery-field='image']");
     img.src = imgUrl;
     img.alt = descripcion;
-    img.classList += "producto__imagen";
-    img.width = "800";
-    img.height = "500";
-    img.decoding = "async";
-
-    let title = document.createElement("h2");
+    const title = li.querySelector("[data-gallery-field='name']");
     title.id = `producto-${tipoBici}`;
-    title.classList += "producto__nombre";
-    title.innerText = nombre;
-
-    let elementoPrecio = document.createElement("p");
-    elementoPrecio.classList += "producto__precio";
-    elementoPrecio.innerText = `Desde ${PresupuestoBicicleta.formatoEuro(precio)} / día`;
-
-    let link = document.createElement("a");
-    link.classList += "button_link";
-    //link.href = `reservas.html?tipoBici=${tipoBici}`;
+    title.textContent = nombre;
+    const elementoPrecio = li.querySelector("[data-gallery-field='price']");
+    elementoPrecio.textContent = `Desde ${PresupuestoBicicleta.formatoEuro(precio)} / día`;
+    const link = li.querySelector("[data-gallery-field='booking-link']");
     link.href = `reservas_js.html?tipoBici=${tipoBici}`;
-    link.innerText = "Reservar";
-
-
-    figure.appendChild(img);
-    divContenedor.appendChild(figure);
-    divContenedor.appendChild(title);
-    divContenedor.appendChild(elementoPrecio);
-    divContenedor.appendChild(link);
-
-    article.appendChild(divContenedor);
-    li.appendChild(article);
 
     return li;
 }
