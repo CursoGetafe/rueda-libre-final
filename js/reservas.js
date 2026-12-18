@@ -56,6 +56,7 @@ function configurarFechaReservas() {
 
     elementoFechaReserva.addEventListener("change", (e) => {
         if (!e.target.value) return;
+        elementoFechaEntrega.value = null;
         elementoFechaEntrega.removeAttribute("disabled");
 
         const fechaElegida = new Date(e.target.value);
