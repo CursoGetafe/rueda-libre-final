@@ -1,75 +1,27 @@
 <!doctype html>
 <html lang="es">
-
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-<<<<<<< HEAD
     <script src="js/menu.js" defer></script>
-=======
-
-    <title>Reservas · Rueda Libre</title>
-    <script type="module">
-      import Servicio from "./js/clases/servicio.js";
-
-      const parametros = new URLSearchParams(window.location.search);
-
-      document.addEventListener("DOMContentLoaded", () => {
-      
-        // Evitar fechas de reserva pasadas
-        const formulario = document.querySelector(".formulario");
-        const fecha = formulario.elements.namedItem("fecha");
-        const hoy = new Date();
-        fecha.min = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
-
-        // Manejo de parametros URL
-        parametros.forEach((valor, nombre) => {
-          const campos = formulario.elements.namedItem(nombre);
-          if (!campos) return;
-
-          if (campos instanceof RadioNodeList) {
-            const opcion = Array.from(campos).find(
-              (campo) => campo.value === valor,
-            );
-            if (opcion) opcion.checked = true;
-          } else if (
-            campos instanceof HTMLInputElement &&
-            campos.type === "checkbox"
-          ) {
-            campos.checked =
-              valor === "true" || valor === "1" || valor === "on";
-          } else {
-            campos.value = valor;
-          }
-        });
-
-        const selectorServicio = formulario.elements.namedItem("servicio");
-        const servicio =
-          parametros.get("servicio") ?? parametros.get("service");
-        if (servicio) selectorServicio.value = servicio;
-
-        selectorServicio.addEventListener("change", (f) => {
-          console.log(f.srcElement.value);
-          // actualizaPrecio()
-        });
-
-        const modelo = parametros.get("modelo") ?? parametros.get("model");
-        if (modelo) {
-        const opcion = formulario.querySelector(`input[name="modelo"][value="${CSS.escape(modelo)}"]`);
-          if (opcion) opcion.checked = true;
-        }
-      });
-    </script>
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
   </head>
 
   <body id="reservas" class="page">
     <header id="cabecera" class="header">
       <figure class="header__marca">
-      <a href="index.html" class="header__logo-link" aria-label="Ir a la página de inicio de Rueda Libre">
-        <img src="./assets/svg/logo.svg" alt="Logo de Rueda Libre" class="header__logo" width="200" />
+        <a
+          href="index.html"
+          class="header__logo-link"
+          aria-label="Ir a la página de inicio de Rueda Libre"
+        >
+          <img
+            src="./assets/svg/logo.svg"
+            alt="Logo de Rueda Libre"
+            class="header__logo"
+            width="200"
+          />
         </a>
       </figure>
 
@@ -99,13 +51,9 @@
             <a class="nav__link" href="galeria.html">Galeria</a>
           </li>
           <li class="nav__item">
-<<<<<<< HEAD
             <a class="nav__link" href="reservas.html" aria-current="page"
               >Reservas</a
             >
-=======
-          <a class="nav__link" href="reservas.html" aria-current="page">Reserva</a>
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
           </li>
           <li class="nav__item">
             <a class="nav__link" href="contacto.html">Contacto</a>
@@ -118,7 +66,11 @@
     </header>
 
     <main id="contenido-principal" class="main">
-    <section id="formulario-reserva" class="reserva" aria-labelledby="titulo-reserva">
+      <section
+        id="formulario-reserva"
+        class="reserva"
+        aria-labelledby="titulo-reserva"
+      >
         <h1 id="titulo-reserva" class="reserva__titulo">
           Reserva tu bici eléctrica hoy.
         </h1>
@@ -128,20 +80,45 @@
             <legend class="formulario__leyenda">Tus datos</legend>
 
             <p class="formulario__campo">
-            <label for="nombre" class="formulario__label">Nombre completo</label>
-            <input type="text" id="nombre" name="nombre" autocomplete="name" required class="formulario__control" />
+              <label for="nombre" class="formulario__label"
+                >Nombre completo</label
+              >
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                autocomplete="name"
+                required
+                class="formulario__control"
+              />
             </p>
 
             <p class="formulario__campo">
-            <label for="email" class="formulario__label">Correo electrónico</label>
-            <input type="email" id="email" name="email" autocomplete="email" required class="formulario__control" />
+              <label for="email" class="formulario__label"
+                >Correo electrónico</label
+              >
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                required
+                class="formulario__control"
+              />
             </p>
 
             <p class="formulario__campo">
               <label for="telefono" class="formulario__label">Teléfono</label>
-            <input type="tel" id="telefono" name="telefono" autocomplete="tel" pattern="^[6-9]\d{8}$"
-              title="Debe ser un número de 9 dígitos que empieza por 6, 7, 8 o 9" required
-              class="formulario__control" />
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                autocomplete="tel"
+                pattern="^[6-9]\d{8}$"
+                title="Debe ser un número de 9 dígitos que empieza por 6, 7, 8 o 9"
+                required
+                class="formulario__control"
+              />
             </p>
           </fieldset>
 
@@ -150,7 +127,12 @@
 
             <p class="formulario__campo">
               <label for="servicio" class="formulario__label">Servicio</label>
-            <select id="servicio" name="servicio" required class="formulario__control">
+              <select
+                id="servicio"
+                name="servicio"
+                required
+                class="formulario__control"
+              >
                 <option value="alquiler">Alquiler</option>
                 <option value="taller">Taller</option>
                 <option value="revision">Revisión de batería y motor</option>
@@ -162,50 +144,119 @@
               <legend class="formulario__label">Modelo de bici</legend>
               <ul class="formulario__list">
                 <li class="formulario__opcion">
-                <input type="radio" id="modelo-urbana" name="modelo" value="urbana" class="formulario__radio" />
-                <label for="modelo-urbana" class="formulario__label formulario__label--opcion">Urbana</label>
+                  <input
+                    type="radio"
+                    id="modelo-urbana"
+                    name="modelo"
+                    value="urbana"
+                    class="formulario__radio"
+                  />
+                  <label
+                    for="modelo-urbana"
+                    class="formulario__label formulario__label--opcion"
+                    >Urbana</label
+                  >
                 </li>
                 <li class="formulario__opcion">
-                <input type="radio" id="modelo-montana" name="modelo" value="montana" class="formulario__radio" />
-                <label for="modelo-montana" class="formulario__label formulario__label--opcion">Montaña</label>
+                  <input
+                    type="radio"
+                    id="modelo-montana"
+                    name="modelo"
+                    value="montana"
+                    class="formulario__radio"
+                  />
+                  <label
+                    for="modelo-montana"
+                    class="formulario__label formulario__label--opcion"
+                    >Montaña</label
+                  >
                 </li>
                 <li class="formulario__opcion">
-                <input type="radio" id="modelo-plegable" name="modelo" value="plegable" class="formulario__radio" />
-                <label for="modelo-plegable" class="formulario__label formulario__label--opcion">Plegable</label>
+                  <input
+                    type="radio"
+                    id="modelo-plegable"
+                    name="modelo"
+                    value="plegable"
+                    class="formulario__radio"
+                  />
+                  <label
+                    for="modelo-plegable"
+                    class="formulario__label formulario__label--opcion"
+                    >Plegable</label
+                  >
                 </li>
               </ul>
             </fieldset>
 
             <p class="formulario__campo">
               <label for="fecha" class="formulario__label">Fecha</label>
-            <input type="date" id="fecha" name="fecha" required class="formulario__control" />
+              <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                required
+                class="formulario__control"
+              />
             </p>
 
             <p class="formulario__campo">
               <label for="hora" class="formulario__label">Hora</label>
-            <input type="time" id="hora" name="hora" min="09:30" max="19:30" required class="formulario__control" />
+              <input
+                type="time"
+                id="hora"
+                name="hora"
+                min="09:30"
+                max="19:30"
+                required
+                class="formulario__control"
+              />
             </p>
 
             <p class="formulario__campo">
-            <label for="duracion" class="formulario__label">Duración (horas)</label>
-            <input type="number" id="duracion" name="duracion" min="1" max="8" required class="formulario__control" />
+              <label for="duracion" class="formulario__label"
+                >Duración (horas)</label
+              >
+              <input
+                type="number"
+                id="duracion"
+                name="duracion"
+                min="1"
+                max="8"
+                required
+                class="formulario__control"
+              />
             </p>
 
             <p class="formulario__campo">
-            <label for="observaciones" class="formulario__label">Observaciones</label>
-            <textarea id="observaciones" name="observaciones" maxlength="300"
-              class="formulario__control formulario__control--textarea"></textarea>
+              <label for="observaciones" class="formulario__label"
+                >Observaciones</label
+              >
+              <textarea
+                id="observaciones"
+                name="observaciones"
+                maxlength="300"
+                class="formulario__control formulario__control--textarea"
+              ></textarea>
             </p>
           </fieldset>
 
           <fieldset class="formulario__grupo">
             <legend class="formulario__leyenda">Consentimiento</legend>
             <p class="formulario__campo formulario__campo--checkbox">
-            <input type="checkbox" id="confirmacion" name="confirmacion" required class="formulario__checkbox" />
-            <label for="confirmacion" class="formulario__label formulario__label--opcion">He leído y acepto que Rueda
-              Libre use mis datos únicamente para
+              <input
+                type="checkbox"
+                id="confirmacion"
+                name="confirmacion"
+                required
+                class="formulario__checkbox"
+              />
+              <label
+                for="confirmacion"
+                class="formulario__label formulario__label--opcion"
+                >He leído y acepto que Rueda Libre use mis datos únicamente para
                 gestionar esta reserva. Puedo pedir que los borren escribiendo a
-              info@ruedalibre.es.</label>
+                info@ruedalibre.es.</label
+              >
             </p>
           </fieldset>
 
@@ -223,7 +274,9 @@
           <a class="footer__link" href="tel:+34910000000">Tel. 910 000 000</a>
         </p>
         <p class="footer__info">
-        <a class="footer__link" href="mailto:info@ruedalibre.es">info@ruedalibre.es</a>
+          <a class="footer__link" href="mailto:info@ruedalibre.es"
+            >info@ruedalibre.es</a
+          >
         </p>
       </address>
 
@@ -232,5 +285,4 @@
       </p>
     </footer>
   </body>
-
 </html>

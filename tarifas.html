@@ -3,7 +3,6 @@
 
 <head>
   <meta charset="utf-8" />
-<<<<<<< HEAD
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
@@ -56,147 +55,14 @@
     </nav>
   </header>
 
-=======
-  <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <script type="module">
-    import { PresupuestoBicicleta } from "./js/utils/PresupuestoBicicleta.js";
-    import { Bici } from "./js/clases/bici.js";
-    import Servicio from "./js/clases/servicio.js";
-
-    const moneda = "€"
-    const selectorIva = document.getElementById("mostrar-iva");
-    const porcentajeIva = document.getElementById("porcentaje-iva");
-    porcentajeIva.textContent = PresupuestoBicicleta.IVA;
-
-    function crearCeldaPrecio(precio) {
-      const td = document.createElement("td");
-      td.dataset.precioBase = precio;
-      td.textContent = formatearPrecio(precio);
-      return td;
-    }
-
-    function formatearPrecio(precio) {
-      const importe = selectorIva.checked
-        ? PresupuestoBicicleta.redondear(precio * (1 + PresupuestoBicicleta.IVA / 100))
-        : precio;
-      return importe + " " + moneda;
-    }
-
-    // Llenando la tabla Servicios
-    const tablaServicios = document.getElementById("tabla_servicios");
-    const tableServicios_tbody = tablaServicios.querySelector("tbody");
-
-    Object.entries(PresupuestoBicicleta.SERVICIOS).forEach(s => {
-      const servicio = new Servicio(s[1].nombre, s[1].precio);
-      const tr = document.createElement("tr");
-
-      let td = document.createElement("td");
-      td.textContent = servicio.nombre;
-      tr.appendChild(td)
-
-      tr.appendChild(crearCeldaPrecio(servicio.precio))
-
-      tableServicios_tbody.appendChild(tr)
-    })
-
-
-
-    // Llenando la tabla Alquiler
-
-    const tablaAlquiler = document.getElementById("tabla_alquiler");
-    const tbody = tablaAlquiler.querySelector("tbody");
-
-
-    Object.entries(PresupuestoBicicleta.ALQUILER).forEach(m => {
-      const bici = new Bici(1,
-        {
-          precio_hora: m[1].precios.hora,
-          precio_dia: m[1].precios.dia,
-          precio_semana: m[1].precios.finde
-        },
-        m[1].nombre,
-        4);
-
-      const tr = document.createElement("tr");
-
-      let td = document.createElement("td");
-      td.textContent = bici.nombre;
-      tr.appendChild(td)
-
-      tr.appendChild(crearCeldaPrecio(bici.precio_hora))
-      tr.appendChild(crearCeldaPrecio(bici.precio_dia))
-      tr.appendChild(crearCeldaPrecio(bici.precio_semana))
-
-      tbody.appendChild(tr)
-    });
-
-    selectorIva.addEventListener("change", () => {
-      document.querySelectorAll("[data-precio-base]").forEach(celda => {
-        celda.textContent = formatearPrecio(Number(celda.dataset.precioBase));
-      });
-    });
-
-  </script>
-
-  <title>Tarifas · Rueda Libre</title>
-</head>
-
-<body id="tarifas" class="page">
-  <header id="cabecera" class="header">
-    <figure class="header__marca">
-      <a href="index.html" class="header__logo-link" aria-label="Ir a la página de inicio de Rueda Libre">
-        <img src="./assets/svg/logo.svg" alt="Logo de Rueda Libre" class="header__logo" width="200" />
-      </a>
-    </figure>
-    <nav class="nav" aria-label="Navegación Principal">
-      <ul class="nav__list">
-        <li class="nav__item">
-          <a class="nav__link" href="index.html">Inicio</a>
-        </li>
-        <li class="nav__item">
-          <a class="nav__link" href="servicios.html">Servicios</a>
-        </li>
-        <li class="nav__item">
-          <a class="nav__link" href="tarifas.html" aria-current="page">Tarifas</a>
-        <li class="nav__item">
-          <a class="nav__link" href="galeria.html">Galeria</a>
-        </li>
-        <li class="nav__item">
-          <a class="nav__link" href="reservas.html">Reserva</a>
-        </li>
-        <li class="nav__item">
-          <a class="nav__link" href="contacto.html">Contacto</a>
-        </li>
-        <li class="nav__item">
-          <a class="nav__link" href="faq.html">FAQ</a>
-        </li>
-      </ul>
-    </nav>
-  </header>
-
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
   <main id="contenido-principal" class="main">
     <section id="tarifas-alquiler" class="tarifas" aria-labelledby="titulo-tarifas">
       <h1 id="titulo-tarifas" class="tarifas__titulo">Tarifas</h1>
       <p class="tarifas__texto">
         Descubre nuestras tarifas competitivas para alquilar bici eléctrica.
       </p>
-<<<<<<< HEAD
       <figure class="tabla__contenedor">
         <table class="tabla">
-=======
-      <p class="tarifas__texto">
-        <label for="mostrar-iva">
-          <input id="mostrar-iva" type="checkbox" role="switch" />
-          Mostrar precios con IVA (<span id="porcentaje-iva"></span>%)
-        </label>
-      </p>
-      <figure class="tabla__contenedor">
-        <table class="tabla" id="tabla_alquiler">
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
           <caption class="tabla__caption">
             Tarifas de alquiler de bicicletas eléctricas
           </caption>
@@ -212,7 +78,6 @@
             </tr>
           </thead>
           <tbody>
-<<<<<<< HEAD
             <tr>
               <th scope="row">Urbana</th>
               <td>6 €</td>
@@ -231,9 +96,6 @@
               <td>20 €</td>
               <td>35 €</td>
             </tr>
-=======
-            <!-- Filas generadas dinámicamente -->
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
           </tbody>
           <tfoot>
             <tr>
@@ -249,11 +111,7 @@
 
     <section id="tarifas-taller" class="tarifas" aria-labelledby="titulo-taller">
       <figure class="tabla__contenedor">
-<<<<<<< HEAD
         <table class="tabla tabla--compacta">
-=======
-        <table class="tabla tabla--compacta" id="tabla_servicios">
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
           <caption id="titulo-taller" class="tabla__caption">
             Precios orientativos del taller.
           </caption>
@@ -264,7 +122,6 @@
             </tr>
           </thead>
           <tbody>
-<<<<<<< HEAD
             <tr>
               <th scope="row">Revisión básica</th>
               <td>25€</td>
@@ -281,9 +138,6 @@
               <th scope="row">Revisión de batería y motor</th>
               <td>30€</td>
             </tr>
-=======
-            <!-- Filas generadas dinámicamente -->
->>>>>>> aaddd9cc1f416760fda567779f5fb005303ead4c
           </tbody>
           <tfoot>
             <tr>
