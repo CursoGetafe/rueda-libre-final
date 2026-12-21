@@ -2,12 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <script src="js/menu.js" defer></script>
     <title>Preguntas Frecuentes · Rueda Libre</title>
   </head>
+
   <body id="faq" class="page">
     <header id="cabecera" class="header">
       <figure class="header__marca">
@@ -26,6 +27,17 @@
       </figure>
 
       <nav class="nav" aria-label="Navegación Principal">
+        <button
+          type="button"
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+        </button>
         <ul class="nav__list">
           <li class="nav__item">
             <a class="nav__link" href="index.html">Inicio</a>
@@ -37,7 +49,10 @@
             <a class="nav__link" href="tarifas.html">Tarifas</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="reservas.html">Reserva</a>
+            <a class="nav__link" href="galeria.html">Galeria</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reservas</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="contacto.html">Contacto</a>
@@ -63,11 +78,11 @@
             poster="../plantilla-repositorio/assets/video/poster.jpg"
           >
             <source
-              src="..//plantilla-repositorio/assets/video/presentacion-rueda-libre.webm"
+              src="assets/video/presentacion-rueda-libre.webm"
               type="video/webm"
             />
             <source
-              src="..//plantilla-repositorio/assets/video/presentacion-rueda-libre.mp4"
+              src="assets/video/presentacion-rueda-libre.mp4"
               type="video/mp4"
             />
 
@@ -81,7 +96,7 @@
             />
             <p>
               Tu navegador no admite vídeo HTML5. Puedes descargar el
-              <a href="video/presentacion-rueda-libre.mp4"
+              <a href="assets/video/presentacion-rueda-libre.mp4"
                 >vídeo de presentación</a
               >.
             </p>
@@ -92,17 +107,11 @@
         </figure>
         <figure class="audio">
           <audio class="audio__reproductor" controls preload="metadata">
-            <source
-              src="../plantilla-repositorio/assets/audio/campanilla.ogg"
-              type="audio/ogg"
-            />
-            <source
-              src="..//plantilla-repositorio/assets/audio/campanilla.mp3"
-              type="audio/mpeg"
-            />
+            <source src="assets/audio/campanilla.ogg" type="audio/ogg" />
+            <source src="assets/audio/campanilla.mp3" type="audio/mpeg" />
             <p>
               Tu navegador no admite audio HTML5. Puedes descargar el
-              <a class="faq__link" href="audio/presentacion-rueda-libre.mp3"
+              <a class="faq__link" href="assets/audio/campanilla.mp3"
                 >audio de presentación</a
               >.
             </p>

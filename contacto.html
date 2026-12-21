@@ -2,10 +2,11 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <link rel="stylesheet" href="css/styles.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-
+    <script src="js/menu.js" defer></script>
+    <script src="js/menu.js" defer></script>
     <title>Sede y Contacto · Rueda Libre</title>
   </head>
 
@@ -27,6 +28,17 @@
       </figure>
 
       <nav class="nav" aria-label="Navegación Principal">
+        <button
+          type="button"
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+        </button>
         <ul class="nav__list">
           <li class="nav__item">
             <a class="nav__link" href="index.html">Inicio</a>
@@ -38,7 +50,10 @@
             <a class="nav__link" href="tarifas.html">Tarifas</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="reservas.html">Reserva</a>
+            <a class="nav__link" href="galeria.html">Galeria</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reservas</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="contacto.html" aria-current="page"
@@ -96,12 +111,19 @@
             En bici: por el carril bici del barrio, hasta la puerta.
           </li>
         </ul>
-        <p class="como-llegar__texto">
-          Aparcamiento de bicis: gratuito, a la puerta del local.
-        </p>
-        <p class="como-llegar__texto">
-          Accesibilidad del local: acceso a nivel de calle, sin escalones.
-        </p>
+        <ul class="como-llegar__extras" aria-label="Facilidades del local">
+          <li class="como-llegar__texto">
+            <strong
+              >Aparcamiento de bicis: gratuito, a la puerta del local.</strong
+            >
+          </li>
+          <li class="como-llegar__texto">
+            <strong
+              >Accesibilidad del local: acceso a nivel de calle, sin
+              escalones.</strong
+            >
+          </li>
+        </ul>
 
         <figure class="mapa">
           <iframe

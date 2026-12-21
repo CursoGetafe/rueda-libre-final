@@ -2,11 +2,13 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="js/menu.js" defer></script>
     <title>Servicios · Rueda Libre</title>
   </head>
+
   <body id="servicios" class="page">
     <header id="cabecera" class="header">
       <figure class="header__marca">
@@ -25,6 +27,17 @@
       </figure>
 
       <nav class="nav" aria-label="Navegación Principal">
+        <button
+          type="button"
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+        </button>
         <ul class="nav__list">
           <li class="nav__item">
             <a class="nav__link" href="index.html">Inicio</a>
@@ -38,7 +51,10 @@
             <a class="nav__link" href="tarifas.html">Tarifas</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="reservas.html">Reserva</a>
+            <a class="nav__link" href="galeria.html">Galeria</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reservas</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="contacto.html">Contacto</a>

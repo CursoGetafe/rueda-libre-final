@@ -2,15 +2,15 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
+    <script src="js/menu.js" defer></script>
     <title>Inicio · Rueda Libre</title>
   </head>
+
   <body id="inicio" class="page">
     <header id="cabecera" class="header">
-      <!-- TODO: nombre o logo del negocio -->
       <figure class="header__marca">
         <a
           href="index.html"
@@ -27,7 +27,18 @@
       </figure>
 
       <nav class="nav" aria-label="Navegación Principal">
-        <ul class="nav__list">
+        <button
+          type="button"
+          class="nav__toggle"
+          aria-expanded="false"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú de navegación"
+        >
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+          <span class="nav__linea" aria-hidden="true"></span>
+        </button>
+        <ul id="menu-principal" class="nav__list">
           <li class="nav__item">
             <a class="nav__link" href="index.html" aria-current="page"
               >Inicio</a
@@ -40,7 +51,10 @@
             <a class="nav__link" href="tarifas.html">Tarifas</a>
           </li>
           <li class="nav__item">
-            <a class="nav__link" href="reservas.html">Reserva</a>
+            <a class="nav__link" href="galeria.html">Galería</a>
+          </li>
+          <li class="nav__item">
+            <a class="nav__link" href="reservas.html">Reservas</a>
           </li>
           <li class="nav__item">
             <a class="nav__link" href="contacto.html">Contacto</a>
@@ -58,33 +72,35 @@
         class="hero"
         aria-labelledby="titulo-principal"
       >
-        <h1 id="titulo-principal" class="hero__titulo">
-          Muévete libre por Getafe
-        </h1>
+        <header class="hero__contenido">
+          <h1 id="titulo-principal" class="hero__titulo">
+            Muévete libre por Getafe
+          </h1>
 
-        <p class="hero__parrafo">
-          Alquila una bici eléctrica por horas o por días, o deja tu bici en
-          manos de nuestro taller.
-        </p>
+          <p class="hero__parrafo">
+            Alquila una bici eléctrica por horas o por días, o deja tu bici en
+            manos de nuestro taller.
+          </p>
 
-        <nav class="hero__acciones" aria-label="Acciones rápidas">
-          <ul class="hero__acciones-list">
-            <li class="hero__acciones-item">
-              <a
-                href="reservas.html"
-                class="hero__acciones-link hero__acciones-link--primario"
-                >Reserva tu Bici</a
-              >
-            </li>
-            <li class="hero__acciones-item">
-              <a
-                href="tarifas.html"
-                class="hero__acciones-link hero__acciones-link--secundario"
-                >Mira las tarifas</a
-              >
-            </li>
-          </ul>
-        </nav>
+          <nav class="hero__acciones" aria-label="Acciones rápidas">
+            <ul class="hero__acciones-list">
+              <li class="hero__acciones-item">
+                <a
+                  href="reservas.html"
+                  class="hero__acciones-link hero__acciones-link--primario"
+                  >Reserva tu Bici</a
+                >
+              </li>
+              <li class="hero__acciones-item">
+                <a
+                  href="tarifas.html"
+                  class="hero__acciones-link hero__acciones-link--secundario"
+                  >Mira las tarifas</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </header>
 
         <figure id="imagen-principal" class="hero__figure">
           <picture id="hero-picture" class="hero__picture">
