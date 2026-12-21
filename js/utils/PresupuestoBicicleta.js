@@ -1,4 +1,4 @@
-import { configuracionPrecios } from "../config.js";
+import { configuracionPrecios, extraerDatos } from "../config.js";
 
 export class PresupuestoBicicleta {
     static TARIFA_BASE = configuracionPrecios.TARIFA_BASE;
@@ -19,8 +19,8 @@ export class PresupuestoBicicleta {
         }).format(precio);
     }
 
-    static calcularPresupuesto({dias, tipo, extras = [], esSocio = false, temporada = "alta", fechaReserva = new Date()}) { 
-        const subtotalConSuplementos = this.#calcularPrecioFinal(dias, tipo, extras, fechaReserva);
+    static calcularPresupuesto({dias, tipo, indiceBici = 0, extras = [], esSocio = false, temporada = "alta", fechaReserva = new Date()}) { 
+        const subtotalConSuplementos = this.#calcularPrecioFinal(dias, tipo, extras, fechaReserva, indiceBici);
         const conDescuentos = this.calcularDescuentoTotal(subtotalConSuplementos, dias, esSocio, temporada);
         return this.redondear(conDescuentos);
     }
@@ -53,14 +53,14 @@ export class PresupuestoBicicleta {
     }
 
     // FUNCIONES PRIVADAS DE SUPLEMENTOS E IVA
-    static #calcularPrecioFinal(dias, tipo, extras = [], fechaReserva = new Date()) {
+    static #calcularPrecioFinal(dias, tipo, extras = [], fechaReserva = new Date(), indiceBici = 0) {
         let diaSemanaActual = fechaReserva.getUTCDay();
         const totalDias = diaSemanaActual + dias;
         let precioTotal = 0;
 
         while (diaSemanaActual < totalDias) {
             const diaActualBucle = diaSemanaActual % 7;
-            const precioBaseDia = this.#obtenerPrecioTipo(tipo);
+            const precioBaseDia = this.#obtenerPrecioTipo(tipo, indiceBici);
 
             if (diaActualBucle === 0 || diaActualBucle === 6) {
                 precioTotal += this.#calcularSuplemento(precioBaseDia, this.SUPLEMENTO_FINDE);
@@ -83,8 +83,8 @@ export class PresupuestoBicicleta {
         return total;
     }
 
-    static #obtenerPrecioTipo(tipo) {
-        const precioTipo = configuracionPrecios.preciosBase.tipoBici[tipo]?.precio;
+    static #obtenerPrecioTipo(tipo, indiceBici) {
+        const precioTipo = extraerDatos(tipo, indiceBici)?.precio;
         return typeof precioTipo === "number" ? precioTipo : 0;
     }
 

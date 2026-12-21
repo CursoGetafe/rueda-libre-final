@@ -4,91 +4,144 @@
   "SUPLEMENTO_FINDE": 5,
 
   "descuentos": {
-      "duracion": {
-          "cincoDiezDias": 0.1,
-          "menosVeinteDias": 0.2,
-          "masVeinteDias": 0.3
-      },
-      "socio": 0.1,
-      "temporada": {
-          "alta": 0,
-          "media": 0.15,
-          "baja": 0.25
-      }
+    "duracion": {
+      "cincoDiezDias": 0.1,
+      "menosVeinteDias": 0.2,
+      "masVeinteDias": 0.3
+    },
+    "socio": 0.1,
+    "temporada": {
+      "alta": 0,
+      "media": 0.15,
+      "baja": 0.25
+    }
   },
+  
   "preciosBase": {
-      "tipoBici": {
-          "urbana": {
-              "precio": 7,
-              "nombre": "Bicicleta Urbana",
-              "descripcion": "Bicicleta para ir por ciudad.",
-              "stock": 10,
-              "imgUrl": "assets/multimedia/bici-urbana-400.webp"
-          },
-          "plegable": {
-              "precio": 10,
-              "nombre": "Bicicleta Plegable",
-              "descripcion": "Bicicleta facil de recoger para usar en viajes.",
-              "stock": 10,
-              "imgUrl": "assets/multimedia/bici-plegable-400.webp"
-          },
-          "montana": {
-              "precio": 13,
-              "nombre": "Bicicleta de Montaña",
-              "descripcion": "Bicicleta perfecta para ir de ruta por montañas.",
-              "stock": 10,
-              "imgUrl": "assets/multimedia/bici-montana-400.webp"
-          },
-          "electrica": {
-              "precio": 20,
-              "nombre": "Bicicleta Eléctrica",
-              "descripcion": "Bicicleta perfecta para no pedalear.",
-              "stock": 10,
-              "imgUrl": "assets/multimedia/bici-electrica-400.webp"
-          }
+    "tipoBici": {
+      "urbana": [
+        {
+          "marca": "Orbea",
+          "modelo": "Carpe 20",
+          "precio": 15,
+          "nombre": "Orbea Carpe 20",
+          "descripcion": "Bici urbana ágil y cómoda para moverte por la ciudad.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-urbana-400.webp"
+        },
+        {
+          "marca": "Trek",
+          "modelo": "District 2",
+          "precio": 15,
+          "nombre": "Trek District 2",
+          "descripcion": "Bici urbana sencilla y práctica para los trayectos diarios.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-urbana-400.webp"
+        }
+      ],
+      "plegable": [
+        {
+          "marca": "Brompton",
+          "modelo": "C Line Explore",
+          "precio": 20,
+          "nombre": "Brompton C Line Explore",
+          "descripcion": "Plegable compacta, práctica para combinar bici y transporte.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-plegable-400.webp"
+        },
+        {
+          "marca": "Dahon",
+          "modelo": "Mariner D8",
+          "precio": 20,
+          "nombre": "Dahon Mariner D8",
+          "descripcion": "Plegable ligera y versátil para la ciudad y los viajes.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-plegable-400.webp"
+        }
+      ],
+      "montana": [
+        {
+          "marca": "Specialized",
+          "modelo": "Rockhopper Sport",
+          "precio": 25,
+          "nombre": "Specialized Rockhopper Sport",
+          "descripcion": "MTB versátil para pistas, caminos y rutas de montaña.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-montana-400.webp"
+        },
+        {
+          "marca": "Trek",
+          "modelo": "Marlin 5",
+          "precio": 25,
+          "nombre": "Trek Marlin 5",
+          "descripcion": "MTB cómoda y robusta para iniciarse en rutas y senderos.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-montana-400.webp"
+        }
+      ],
+      "electrica": [
+        {
+          "marca": "Rad Power Bikes",
+          "modelo": "RadCity 5 Plus",
+          "precio": 35,
+          "nombre": "Rad Power Bikes RadCity 5 Plus",
+          "descripcion": "Eléctrica urbana con asistencia para trayectos largos y cuestas.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-electrica-400.webp"
+        },
+        {
+          "marca": "Specialized",
+          "modelo": "Turbo Como 3.0",
+          "precio": 35,
+          "nombre": "Specialized Turbo Como 3.0",
+          "descripcion": "Eléctrica cómoda y asistida para desplazamientos urbanos.",
+          "stock": 10,
+          "imgUrl": "assets/multimedia/bici-electrica-400.webp"
+        }
+      ]
+    },
+    "extras": {
+      "casco": {
+        "precio": 3,
+        "nombre": "Casco",
+        "stock": 100
       },
-      "extras": {
-          "casco": {
-              "precio": 3,
-              "nombre": "Casco",
-              "stock": 100
-          },
-          "agua": {
-              "precio": 1.5,
-              "nombre": "Agua",
-              "stock": 1000
-          },
-          "candado": {
-              "precio": 2,
-              "nombre": "Candado",
-              "stock": 1000
-          },
-          "soporteMovil": {
-              "precio": 2.5,
-              "nombre": "Soporte para Movil",
-              "stock": 1000
-          },
-          "cesta": {
-              "precio": 3,
-              "nombre": "Cesta",
-              "stock": 100
-          },
-          "sillaBebe": {
-              "precio": 6,
-              "nombre": "Silla de Bebe",
-              "stock": 10
-          },
-          "seguroRobo": {
-              "precio": 5,
-              "nombre": "Seguro de Robo",
-              "stock": -1
-          },
-          "kitReparacion": {
-              "precio": 3.5,
-              "nombre": "Kit de Reparacion",
-              "stock": 100
-          }
+      "agua": {
+        "precio": 1.5,
+        "nombre": "Agua",
+        "stock": 1000
+      },
+      "candado": {
+        "precio": 2,
+        "nombre": "Candado",
+        "stock": 1000
+      },
+      "soporteMovil": {
+        "precio": 2.5,
+        "nombre": "Soporte para Movil",
+        "stock": 1000
+      },
+      "cesta": {
+        "precio": 3,
+        "nombre": "Cesta",
+        "stock": 100
+      },
+      "sillaBebe": {
+        "precio": 6,
+        "nombre": "Silla de Bebe",
+        "stock": 10
+      },
+      "seguroRobo": {
+        "precio": 5,
+        "nombre": "Seguro de Robo",
+        "stock": -1
+      },
+      "kitReparacion": {
+        "precio": 3.5,
+        "nombre": "Kit de Reparacion",
+        "stock": 100
       }
+    }
   },
 
   "alquiler": {

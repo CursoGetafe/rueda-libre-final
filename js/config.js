@@ -6,8 +6,14 @@ if (!respuesta.ok) {
 
 const configuracionPrecios = await respuesta.json();
 
-function extraerDatos(tipoBici) {
-    return configuracionPrecios.preciosBase.tipoBici[tipoBici];
+function extraerBicis(tipoBici) {
+    const bicis = configuracionPrecios.preciosBase.tipoBici[tipoBici];
+    if (!bicis) return [];
+    return Array.isArray(bicis) ? bicis : [bicis];
+}
+
+function extraerDatos(tipoBici, indice = 0) {
+    return extraerBicis(tipoBici)[indice];
 }
 
 function extraerTodasBicis() {
@@ -15,4 +21,4 @@ function extraerTodasBicis() {
 }
 
 
-export { configuracionPrecios, extraerDatos, extraerTodasBicis }
+export { configuracionPrecios, extraerBicis, extraerDatos, extraerTodasBicis }

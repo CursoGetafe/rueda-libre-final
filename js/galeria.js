@@ -1,4 +1,4 @@
-import { extraerDatos, extraerTodasBicis } from "./config.js";
+import { extraerBicis, extraerTodasBicis } from "./config.js";
 import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 const galeria_list = document.getElementById("galeria_list");
@@ -32,12 +32,12 @@ if (!galeria_list) {
 }
 
 for (const tipoBici of extraerTodasBicis()) {
-    galeria_list.appendChild(crearElementosGaleria(tipoBici));
+    extraerBicis(tipoBici).forEach((datos, indice) => {
+        galeria_list.appendChild(crearElementosGaleria(tipoBici, datos, indice));
+    });
 }
 
-function crearElementosGaleria(tipoBici) {
-    const datos = extraerDatos(tipoBici);
-
+function crearElementosGaleria(tipoBici, datos, indice) {
     const precio = datos.precio;
     const nombre = datos.nombre;
     const descripcion = datos.descripcion;
@@ -46,17 +46,21 @@ function crearElementosGaleria(tipoBici) {
 
     const li = plantillaGaleria.content.firstElementChild.cloneNode(true);
     const article = li.querySelector("[data-gallery-field='article']");
-    article.setAttribute("aria-labelledby", `producto-${tipoBici}`);
+    article.setAttribute("aria-labelledby", `producto-${tipoBici}-${indice}`);
     const img = li.querySelector("[data-gallery-field='image']");
     img.src = imgUrl;
     img.alt = descripcion;
     const title = li.querySelector("[data-gallery-field='name']");
-    title.id = `producto-${tipoBici}`;
+    title.id = `producto-${tipoBici}-${indice}`;
     title.textContent = nombre;
     const elementoPrecio = li.querySelector("[data-gallery-field='price']");
     elementoPrecio.textContent = `Desde ${PresupuestoBicicleta.formatoEuro(precio)} / día`;
     const link = li.querySelector("[data-gallery-field='booking-link']");
-    link.href = `reservas_js.html?tipoBici=${tipoBici}`;
+    const parametrosReserva = new URLSearchParams({
+        tipoBici,
+        indiceBici: String(indice),
+    });
+    link.href = `reservas_js.html?${parametrosReserva}`;
 
     return li;
 }

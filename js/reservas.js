@@ -1,4 +1,4 @@
-import { configuracionPrecios } from "./config.js";
+import { configuracionPrecios, extraerDatos } from "./config.js";
 import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 function crearElementoExtras(idElemento, nombreElemento, precioElemento) {
@@ -69,14 +69,16 @@ function configurarFechaReservas() {
     });
 }
 
-function obtenerDatosBici(tipoBici) {
-    const bici = configuracionPrecios.preciosBase.tipoBici[tipoBici];
-    //return bici.precio, bici.nombre, bici.stock;    
+function obtenerDatosBici(tipoBici, indiceBici) {
+    const bici = extraerDatos(tipoBici, indiceBici);
+    if (!bici) {
+        throw new Error(`No se encontró la bicicleta ${tipoBici} con índice ${indiceBici}.`);
+    }
     return bici.nombre;
 }
 
-function cargarTipoBici(tipoBici) {
-    document.getElementById("tipo-bici").innerText = obtenerDatosBici(tipoBici);
+function cargarTipoBici(tipoBici, indiceBici) {
+    document.getElementById("tipo-bici").innerText = obtenerDatosBici(tipoBici, indiceBici);
     document.getElementById("img-descriptiva").setAttribute("src", `./assets/multimedia/bici-${tipoBici}-400.webp`);    
     cargarExtras();
     configurarFechaReservas();
@@ -91,8 +93,12 @@ try {
         //window.location.href = `galeria.html`;
         tipoBici = "urbana";
     }
+    const indiceBici = Number(urlParams.get("indiceBici") ?? 0);
+    if (!Number.isInteger(indiceBici) || indiceBici < 0) {
+        throw new Error(`Índice de bicicleta no válido: ${indiceBici}`);
+    }
     localStorage.setItem("tipoBici", tipoBici);
-    cargarTipoBici(tipoBici);
+    cargarTipoBici(tipoBici, indiceBici);
 } catch (error) {
     let errorMsg = `Error al cargar el tipo de bici:\n ${error}`;
     console.error(errorMsg);
