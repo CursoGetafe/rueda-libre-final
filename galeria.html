@@ -8,12 +8,14 @@
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
     <style>
       .button_link {
-        background-color: rgb(141, 4, 4);
+        background-color: var(--color-primario);
         color: white;
-        border: 1px dashed red;
+        border-radius: var(--radio-pill);
         padding: 10px;
         width: auto;
         float: right;
+        text-align: center;
+        text-decoration: none;
       }
     </style>
   </head>
@@ -72,6 +74,9 @@
         aria-labelledby="titulo-galeria"
       >
         <h1 id="titulo-galeria" class="galeria__titulo">Nuestros Modelos</h1>
+        <select name="filtroBici" id="filtroBici">
+          <option value="all">Todas</option>
+        </select>
 
         <ul class="galeria__list" id="galeria_list">
           <!-- Items generados dinámicamente -->

@@ -2,6 +2,8 @@ import { extraerBicis, extraerTodasBicis } from "./config.js";
 import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 const galeria_list = document.getElementById("galeria_list");
+const selectPadre = document.getElementById("filtroBici");
+
 const respuestaPlantilla = await fetch(
     new URL("../templates/galeria-item.html", import.meta.url),
 );
@@ -32,9 +34,31 @@ if (!galeria_list) {
 }
 
 for (const tipoBici of extraerTodasBicis()) {
+    selectPadre.appendChild(crearFiltroTipo(tipoBici));
     extraerBicis(tipoBici).forEach((datos, indice) => {
         galeria_list.appendChild(crearElementosGaleria(tipoBici, datos, indice));
     });
+}
+
+selectPadre.addEventListener("change", () => {
+    const eleccion = selectPadre.value;
+
+    const elementosProducto = document.getElementsByClassName("producto");
+    for (const elemento of elementosProducto) {
+        const elementoPadre = elemento.parentElement;
+        const labelledBy = elemento.getAttribute("aria-labelledby") || "";
+        const categoria = labelledBy.split("-")[1];
+
+        const debeMostrar = eleccion === "all" || categoria === eleccion;
+        elementoPadre.style.display = debeMostrar ? "" : "none";
+    }
+});
+
+function crearFiltroTipo(tipoBici) {
+    const option = document.createElement("option");
+    option.value = tipoBici;
+    option.innerText = tipoBici;
+    return option;
 }
 
 function crearElementosGaleria(tipoBici, datos, indice) {
