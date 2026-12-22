@@ -1,4 +1,4 @@
-import { extraerBicis, extraerTodasBicis } from "./config.js";
+import { extraerBicis, extraerTodasBicis } from "./utils/config.js";
 import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 const galeria_list = document.getElementById("galeria_list");
@@ -84,7 +84,7 @@ function crearElementosGaleria(tipoBici, datos, indice) {
         tipoBici,
         indiceBici: String(indice),
     });
-    link.href = `reservas_js.html?${parametrosReserva}`;
+    link.href = `alquiler.html?${parametrosReserva}`;
 
     return li;
 }

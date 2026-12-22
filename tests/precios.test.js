@@ -1,4 +1,4 @@
-import { configuracionPrecios } from '../js/config.js';
+import { configuracionPrecios } from '../js/utils/config.js';
 import { PresupuestoBicicleta } from "../js/utils/PresupuestoBicicleta.js";
 
 let pruebas = 0;

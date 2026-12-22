@@ -1,4 +1,4 @@
-import { configuracionPrecios, extraerDatos } from "./config.js";
+import { configuracionPrecios, extraerDatos } from "./utils/config.js";
 import { PresupuestoBicicleta } from "./utils/PresupuestoBicicleta.js";
 
 function crearElementoExtras(idElemento, nombreElemento, precioElemento) {

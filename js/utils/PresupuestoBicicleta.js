@@ -1,4 +1,4 @@
-import { configuracionPrecios, extraerDatos } from "../config.js";
+import { configuracionPrecios, extraerDatos } from "./config.js";
 
 export class PresupuestoBicicleta {
     static TARIFA_BASE = configuracionPrecios.TARIFA_BASE;
