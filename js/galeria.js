@@ -57,7 +57,7 @@ selectPadre.addEventListener("change", () => {
 function crearFiltroTipo(tipoBici) {
     const option = document.createElement("option");
     option.value = tipoBici;
-    option.innerText = tipoBici;
+    option.innerText = tipoBici.toUpperCase().charAt(0) + tipoBici.slice(1);
     return option;
 }
 

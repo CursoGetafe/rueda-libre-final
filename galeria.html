@@ -7,18 +7,6 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="icon" href="./assets/favicon/favicon.ico" type="image/x-icon" />
     <script src="js/menu.js" defer></script>
-    <style>
-      .button_link {
-        background-color: var(--color-primario);
-        color: white;
-        border-radius: var(--radio-pill);
-        padding: 10px;
-        width: auto;
-        float: right;
-        text-align: center;
-        text-decoration: none;
-      }
-    </style>
   </head>
 
   <body id="galeria" class="page">
@@ -84,11 +72,12 @@
         class="galeria"
         aria-labelledby="titulo-galeria"
       >
-        <h1 id="titulo-galeria" class="galeria__titulo">Nuestros Modelos</h1>
-        <select name="filtroBici" id="filtroBici">
-          <option value="all">Todas</option>
-        </select>
-
+        <header class="galeria__cabecera">
+          <h1 id="titulo-galeria" class="galeria__titulo">Nuestros Modelos</h1>
+          <select name="filtroBici" id="filtroBici" class="filtro__bici">
+            <option value="all" class="filtro__opcion">Todas</option>
+          </select>
+        </header>
         <ul class="galeria__list" id="galeria_list">
           <!-- Items generados dinámicamente -->
         </ul>
