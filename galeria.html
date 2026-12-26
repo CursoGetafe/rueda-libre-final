@@ -38,7 +38,7 @@
           <span class="nav__linea" aria-hidden="true"></span>
           <span class="nav__linea" aria-hidden="true"></span>
         </button>
-        <ul class="nav__list">
+        <ul id="menu-principal" class="nav__list">
           <li class="nav__item">
             <a class="nav__link" href="index.html">Inicio</a>
           </li>
@@ -50,7 +50,7 @@
           </li>
           <li class="nav__item">
             <a class="nav__link" href="galeria.html" aria-current="page"
-              >Galeria</a
+              >Galería</a
             >
           </li>
           <li class="nav__item">
@@ -74,7 +74,12 @@
       >
         <header class="galeria__cabecera">
           <h1 id="titulo-galeria" class="galeria__titulo">Nuestros Modelos</h1>
-          <select name="filtroBici" id="filtroBici" class="filtro__bici">
+          <select
+            name="filtroBici"
+            id="filtroBici"
+            class="filtro__bici"
+            aria-label="filtrar bicicletas por tipo o modelo"
+          >
             <option value="all" class="filtro__opcion">Todas</option>
           </select>
         </header>
@@ -104,6 +109,6 @@
       </p>
     </footer>
 
-    <script type="module" src="/js/galeria.js" defer></script>
+    <script type="module" src="js/galeria.js"></script>
   </body>
 </html>
